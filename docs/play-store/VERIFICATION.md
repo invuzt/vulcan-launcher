@@ -46,7 +46,7 @@ Privacy URL: https://github.com/invuzt/vulcan-launcher/blob/main/docs/privacy.ht
 
 Published commit: `b16cf39a01fa8a0b33cadb2d83eaf33fede0e1e1`. Pages deployment succeeded; HTTP 200 and app/developer/contact content verified.
 
-Public support email: `open an issue at https://github.com/invuzt/vulcan-launcher/issues`.
+Public support: [GitHub issues](https://github.com/invuzt/vulcan-launcher/issues).
 
 Personal developer registration was opened and public developer name **Odfiz Launcher** entered. The form is at **Create or select payments profile**. No developer account has been created, terms accepted, registration fee paid, signing key transferred, app uploaded, tester invitations sent or production release submitted. Google registration/verification and the required 12-tester, 14-day closed test remain.
 
