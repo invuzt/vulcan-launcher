@@ -129,7 +129,7 @@ class DeviceCheck : Instrumentation() {
 
     /** Starts the launcher and returns the live instance. */
     private fun launch(): MainActivity {
-        // When Vulcan is the default home app Android relaunches it by itself, so startActivitySync would wait for an
+        // When Odfiz is the default home app Android relaunches it by itself, so startActivitySync would wait for an
         // instance that never comes; start it and pick up whichever instance is live.
         targetContext.startActivity(
             Intent(targetContext, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),

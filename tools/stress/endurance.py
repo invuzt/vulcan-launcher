@@ -5,7 +5,7 @@
 #        -> .local/stress/<label>-endurance.txt, exit 1 on FAIL
 # FAIL: the launcher's process changed (a crash or a kill), a FATAL EXCEPTION or ANR of it in logcat, or views or
 # heap (Java + native) more than 25% over round 1 at the end.
-# Changes nothing: every step ends with Back or Home. Vulcan as the default home, unlocked, portrait. Clears logcat.
+# Changes nothing: every step ends with Back or Home. Odfiz as the default home, unlocked, portrait. Clears logcat.
 # Each round takes about 100 s. The folder loop runs only with a folder label that is on the page home opens on.
 import os, re, subprocess, sys, time
 

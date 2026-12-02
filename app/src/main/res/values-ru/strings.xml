@@ -21,8 +21,8 @@
     <string name="action_quicksettings">Развернуть быстрые настройки</string>
     <string name="action_recents">Недавние приложения</string>
     <string name="action_search">Поиск</string>
-    <string name="action_service_description">Позволяет Vulcan блокировать экран жестом, а также открывать недавние приложения, быстрые настройки и меню питания. Не читает содержимое экрана.</string>
-    <string name="action_service_label">Действия Vulcan</string>
+    <string name="action_service_description">Позволяет Odfiz блокировать экран жестом, а также открывать недавние приложения, быстрые настройки и меню питания. Не читает содержимое экрана.</string>
+    <string name="action_service_label">Действия Odfiz</string>
     <string name="action_settings">Настройки лаунчера</string>
     <string name="action_togglebar">Переключить строку состояния</string>
     <string name="action_toggledock">Переключить док</string>
@@ -48,7 +48,7 @@
     <string name="badgeSize_large">Крупный</string>
     <string name="badgeSize_medium">Средний</string>
     <string name="badgeSize_small">Мелкий</string>
-    <string name="badge_service_label">Значки уведомлений Vulcan</string>
+    <string name="badge_service_label">Значки уведомлений Odfiz</string>
     <string name="badges_dots">Точки</string>
     <string name="badges_dynamic">Динамический (изображение уведомления)</string>
     <string name="badges_numeric">Точки с числами</string>
@@ -84,7 +84,7 @@
     <string name="convert_to_folder">Преобразовать в папку</string>
     <string name="convert_to_tab">Преобразовать во вкладку</string>
     <string name="default_home">Приложение главного экрана по умолчанию</string>
-    <string name="default_home_info">Сделать Vulcan вашим главным экраном</string>
+    <string name="default_home_info">Сделать Odfiz вашим главным экраном</string>
     <string name="delete">Удалить</string>
     <string name="dockBg_card">Карточка</string>
     <string name="dockBg_glass">Стекло</string>
@@ -234,7 +234,7 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="list_or">%1$s или %2$s</string>
     <string name="not_used_by_bg">Не используется с фоном «%1$s»</string>
     <string name="panels_amoled">При выборе цвета темы «Чёрный AMOLED» панели всегда остаются тёмными.</string>
-    <string name="not_vulcan_backup">Это не резервная копия Vulcan</string>
+    <string name="not_vulcan_backup">Это не резервная копия Odfiz</string>
     <string name="now_all_day">Весь день: %1$s</string>
     <string name="now_allow_calendar">Разрешить доступ к календарю</string>
     <string name="now_allow_contacts">Разрешить доступ к контактам</string>
@@ -265,7 +265,7 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="panel_launcher">Лаунчер</string>
     <string name="permissions">Разрешения</string>
     <string name="permissions_info">К чему у лаунчера есть доступ</string>
-    <string name="picker_restarted">Vulcan перезапустился, пока был открыт выбор. Попробуйте ещё раз</string>
+    <string name="picker_restarted">Odfiz перезапустился, пока был открыт выбор. Попробуйте ещё раз</string>
     <string name="preview_fan">Веер</string>
     <string name="preview_grid">Сетка</string>
     <string name="preview_line">Линия</string>
@@ -436,9 +436,9 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="shape_tapered">Обрезанная форма</string>
     <string name="shape_teardrop">Капля</string>
     <string name="shape_vessel">Сосуд</string>
-    <string name="shortcut_unavailable">"Ярлык недоступен (назначьте Vulcan лаунчером по умолчанию)"</string>
+    <string name="shortcut_unavailable">"Ярлык недоступен (назначьте Odfiz лаунчером по умолчанию)"</string>
     <string name="shortcuts">Ярлыки</string>
-    <string name="skipped_settings">"Пропущены настройки со значениями, которые Vulcan не может использовать: %1$s"</string>
+    <string name="skipped_settings">"Пропущены настройки со значениями, которые Odfiz не может использовать: %1$s"</string>
     <string name="sort_az">По названию (А–Я)</string>
     <string name="sort_installed">Сначала недавно установленные</string>
     <string name="sort_used">По частоте использования</string>
@@ -495,13 +495,13 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="restore_auto">Автоматическая копия</string>
     <string name="restore_auto_info">Сохранена %1$s</string>
     <string name="restore_auto_none">Автоматических копий пока нет</string>
-    <string name="restore_auto_none_info">Vulcan сохраняет по одной резервной копии в день и хранит три последние копии.</string>
+    <string name="restore_auto_none_info">Odfiz сохраняет по одной резервной копии в день и хранит три последние копии.</string>
     <string name="restore_auto_confirm">Заменить макет и настройки автоматической копией от %1$s?</string>
     <string name="restore">Восстановить</string>
     <string name="import_launcher_backup">Импорт из другого лаунчера</string>
     <string name="import_launcher_backup_info">Файл резервной копии %1$s</string>
     <string name="reset_defaults_info">Удаляет все настройки и весь макет главного экрана</string>
-    <string name="perm_intro">Vulcan никогда не подключается к интернету. Эти разрешения расширяют его возможности, но каждое начинает действовать только после того, как вы предоставите его в настройках Android.</string>
+    <string name="perm_intro">Odfiz никогда не подключается к интернету. Эти разрешения расширяют его возможности, но каждое начинает действовать только после того, как вы предоставите его в настройках Android.</string>
     <string name="perm_count">Разрешено: %1$d из %2$d</string>
     <string name="perm_notifications">Доступ к уведомлениям</string>
     <string name="perm_notifications_info">Значки и уведомления в меню долгого нажатия</string>
@@ -554,7 +554,7 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="contrib_translations">Переводы на немецкий и русский языки</string>
     <string name="contrib_testing">Тестирование F-Droid и отчёты о регрессиях</string>
     <string name="contrib_feedback">Отзывы об удобстве использования и идеи новых функций</string>
-    <string name="persona_architect_line">Построил Vulcan кирпичик за кирпичиком.</string>
+    <string name="persona_architect_line">Построил Odfiz кирпичик за кирпичиком.</string>
     <string name="persona_refiner_line">Позаботился о том, чтобы каждая мелочь была на своём месте.</string>
     <string name="persona_refiner_signature">Всегда проверяет, как это ощущается под пальцем.</string>
     <string name="persona_hint">Нажмите на участника, чтобы узнать его поближе.</string>
@@ -567,8 +567,8 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="cat_shopping">Покупки и еда</string>
     <string name="cat_tools">Инструменты</string>
     <string name="contributors">Участники</string>
-    <string name="contrib_info">Люди, которые делают Vulcan</string>
-    <string name="contrib_thanks">Спасибо всем, кто создавал Vulcan.</string>
+    <string name="contrib_info">Люди, которые делают Odfiz</string>
+    <string name="contrib_thanks">Спасибо всем, кто создавал Odfiz.</string>
     <string name="contrib_creator">Создатель</string>
     <string name="copied">Скопировано</string>
     <string name="folder_select_apps">Выбрать приложения</string>
@@ -601,12 +601,12 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="persona_bug_hunter_line">Нашёл баги, прячущиеся между жестами.</string>
     <string name="persona_bug_hunter_signature">Острый глаз, чёткий отчёт и ещё один тест.</string>
     <string name="persona_polyglot">Полиглот</string>
-    <string name="persona_polyglot_line">Научил Vulcan немецкому и русскому.</string>
-    <string name="persona_polyglot_signature">Помогает Vulcan чувствовать себя как дома на разных языках.</string>
+    <string name="persona_polyglot_line">Научил Odfiz немецкому и русскому.</string>
+    <string name="persona_polyglot_signature">Помогает Odfiz чувствовать себя как дома на разных языках.</string>
     <string name="persona_refiner">Ювелир</string>
     <string name="persona_close">Закрыть</string>
-    <string name="persona_share_text">%1$s — %2$s. %3$s\n\nПознакомьтесь с людьми, которые создают Vulcan: Настройки → Участники.\nhttps://github.com/krishnanunnir/vulcan-launcher</string>
-    <string name="persona_card_brand">Vulcan / Участники</string>
+    <string name="persona_share_text">%1$s — %2$s. %3$s\n\nПознакомьтесь с людьми, которые создают Odfiz: Настройки → Участники.\nhttps://github.com/invuzt/vulcan-launcher</string>
+    <string name="persona_card_brand">Odfiz / Участники</string>
     <string name="persona_card_description">%1$s, %2$s. %3$s</string>
     <string name="search_alarm">Будильник %1$s</string>
     <string name="search_timer">Таймер %1$s</string>
@@ -649,7 +649,7 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="action_work">Переключить рабочий профиль</string>
     <string name="action_open_folder">Открыть папку</string>
     <string name="no_work_profile">Нет рабочего профиля</string>
-    <string name="accessibility_text">Vulcan использует API службы специальных возможностей, только когда вы выполняете жест или запускаете ярлык, чтобы заблокировать экран, открыть список недавних приложений, развернуть панель уведомлений, открыть быстрые настройки или меню питания.\n\nСлужба не читает содержимое экрана, не записывает ваши действия, не собирает и не передаёт персональные данные. Она выполняет только запрошенное вами действие. Предоставлять доступ необязательно: остальные функции лаунчера работают и без него. Вы можете отключить службу в любой момент в настройках специальных возможностей Android.\n\nНажмите «Согласиться и открыть настройки», чтобы продолжить, а затем включите службу «Действия Vulcan».</string>
+    <string name="accessibility_text">Odfiz использует API службы специальных возможностей, только когда вы выполняете жест или запускаете ярлык, чтобы заблокировать экран, открыть список недавних приложений, развернуть панель уведомлений, открыть быстрые настройки или меню питания.\n\nСлужба не читает содержимое экрана, не записывает ваши действия, не собирает и не передаёт персональные данные. Она выполняет только запрошенное вами действие. Предоставлять доступ необязательно: остальные функции лаунчера работают и без него. Вы можете отключить службу в любой момент в настройках специальных возможностей Android.\n\nНажмите «Согласиться и открыть настройки», чтобы продолжить, а затем включите службу «Действия Odfiz».</string>
     <string name="agree_open_settings">Согласиться и открыть настройки</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="sort_manual">Вручную</string>
@@ -660,15 +660,15 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="in_groups">В %1$s</string>
     <string name="review_title">Ваш главный экран из %1$s</string>
     <string name="review_another">Выбрать другой файл</string>
-    <string name="import_is_vulcan">Это резервная копия Vulcan: используйте «Восстановить из файла».</string>
-    <string name="import_unknown_shape">Похоже на копию %1$s, которую Vulcan не может прочитать, — возможно, из более новой версии %1$s</string>
+    <string name="import_is_vulcan">Это резервная копия Odfiz: используйте «Восстановить из файла».</string>
+    <string name="import_unknown_shape">Похоже на копию %1$s, которую Odfiz не может прочитать, — возможно, из более новой версии %1$s</string>
     <string name="import_no_layout">В этой резервной копии %1$s нет главного экрана</string>
     <string name="import_nothing">Ни одного приложения из этой копии нет на этом телефоне</string>
     <string name="review_grid">%1$d × %2$d</string>
     <string name="review_grid_half">, половинные ячейки</string>
     <string name="review_grid_start">, начинается со страницы %1$d</string>
-    <string name="review_kept">Ваш пакет значков, тема и другие настройки Vulcan останутся как есть.</string>
-    <string name="review_newer">Эта резервная копия из более новой версии %1$s, чем знает Vulcan. Проверьте превью перед импортом.</string>
+    <string name="review_kept">Ваш пакет значков, тема и другие настройки Odfiz останутся как есть.</string>
+    <string name="review_newer">Эта резервная копия из более новой версии %1$s, чем знает Odfiz. Проверьте превью перед импортом.</string>
     <string name="review_row_renamed">Переименованные приложения</string>
     <plurals name="review_tabs"><item quantity="one">%1$d вкладка</item><item quantity="few">%1$d вкладки</item><item quantity="many">%1$d вкладок</item><item quantity="other">%1$d вкладки</item></plurals>
     <plurals name="review_gestures"><item quantity="one">%1$d жест</item><item quantity="few">%1$d жеста</item><item quantity="many">%1$d жестов</item><item quantity="other">%1$d жеста</item></plurals>
@@ -691,15 +691,15 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="welcome_begin">Начать</string>
     <string name="welcome_fresh">Начать с нуля</string>
     <string name="welcome_import">Импорт из другого лаунчера</string>
-    <string name="welcome_restore">Восстановить резервную копию Vulcan</string>
+    <string name="welcome_restore">Восстановить резервную копию Odfiz</string>
     <string name="welcome_setup_title">Перенесите свой главный экран</string>
     <string name="welcome_setup_body">Выберите резервную копию %1$s — и сюда перенесутся ваши приложения, папки, док, параметры сетки и виджеты.</string>
-    <string name="welcome_home_title">Сделайте Vulcan главным экраном</string>
-    <string name="welcome_home_body">Vulcan будет открываться при нажатии кнопки «Домой». В любой момент можно снова выбрать прежний лаунчер в настройках Android.</string>
+    <string name="welcome_home_title">Сделайте Odfiz главным экраном</string>
+    <string name="welcome_home_body">Odfiz будет открываться при нажатии кнопки «Домой». В любой момент можно снова выбрать прежний лаунчер в настройках Android.</string>
     <string name="welcome_home_set">Сделать главным экраном</string>
     <string name="welcome_not_now">Не сейчас</string>
-    <string name="widgets_body">Android один раз запросит разрешение, прежде чем Vulcan сможет показывать виджеты. Отметьте этот пункт — и остальные виджеты восстановятся автоматически.</string>
-    <string name="widgets_always">Всегда разрешать Vulcan</string>
+    <string name="widgets_body">Android один раз запросит разрешение, прежде чем Odfiz сможет показывать виджеты. Отметьте этот пункт — и остальные виджеты восстановятся автоматически.</string>
+    <string name="widgets_always">Всегда разрешать Odfiz</string>
     <string name="widgets_continue">Продолжить</string>
     <string name="widgets_skip">Пропустить</string>
     <string name="widget_slot_add">Нажмите, чтобы добавить</string>
@@ -764,11 +764,11 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="share_style_copy">Скопировать ссылку</string>
     <string name="share_style_send">Поделиться</string>
     <string name="apply_style_link">Импорт по ссылке</string>
-    <string name="apply_style_info">Вставьте ссылку из Vulcan или Vulcan Designer</string>
+    <string name="apply_style_info">Вставьте ссылку из Odfiz или Odfiz Designer</string>
     <string name="apply_style_hint">Вставьте ссылку на стиль</string>
     <string name="apply_style_paste">Вставить</string>
     <string name="apply_style_review">Проверить</string>
-    <string name="apply_style_invalid">Вставьте корректную ссылку на стиль Vulcan Designer.</string>
+    <string name="apply_style_invalid">Вставьте корректную ссылку на стиль Odfiz Designer.</string>
     <string name="apply_style_empty_clipboard">В буфере обмена нет ссылки.</string>
     <string name="apply_style_no_changes">Нет изменений для применения</string>
     <string name="apply_style_apply">Применить</string>
@@ -798,7 +798,7 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="now_card_apps">Приложения</string>
     <string name="now_card_widget">Виджет</string>
     <string name="set_tabBar">Панель вкладок</string>
-    <string name="shortcut_requires_home">Чтобы добавлять ярлыки приложений, установите Vulcan в качестве приложения главного экрана по умолчанию.</string>
+    <string name="shortcut_requires_home">Чтобы добавлять ярлыки приложений, установите Odfiz в качестве приложения главного экрана по умолчанию.</string>
     <string name="suggest_folders">Предложить папки</string>
     <string name="suggest_info">Группировка основана на категории, которую указывает само приложение. Приложения, уже находящиеся в папке, остаются на месте.</string>
     <string name="suggest_title">Предлагаемые папки</string>
@@ -833,7 +833,7 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="set_badgeShape">Форма</string>
     <string name="badges_off_unused">Не используется, пока значки уведомлений выключены</string>
     <string name="choose_hidden_apps">Выбрать скрытые приложения</string>
-    <string name="default_home_is">Vulcan используется как главный экран</string>
+    <string name="default_home_is">Odfiz используется как главный экран</string>
     <string name="default_page_one">Добавьте ещё одну страницу, чтобы выбрать страницу по умолчанию</string>
     <string name="tab_private_fixed">Всегда после вкладки «Все приложения»</string>
     <string name="work_paused">Рабочий профиль приостановлен</string>
@@ -874,6 +874,6 @@ adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS
     <string name="set_searchSettings_info">Например, разделы «Wi-Fi» или «Батарея»</string>
     <string name="set_searchShortcuts">Ярлыки приложений</string>
     <string name="set_searchShortcuts_info">Например, «Новая вкладка» или «Написать»</string>
-    <string name="work_needs_home">Установите Vulcan в качестве приложения главного экрана по умолчанию, чтобы приостанавливать приложения рабочего профиля</string>
+    <string name="work_needs_home">Установите Odfiz в качестве приложения главного экрана по умолчанию, чтобы приостанавливать приложения рабочего профиля</string>
     <string name="work_refused">Android не изменил рабочий профиль</string>
 </resources>

@@ -242,7 +242,7 @@ class LauncherImportTest {
             ),
             set,
         )
-        assertEquals(1, left) // Lens; the empty one is Nova's "none", left as Vulcan has it
+        assertEquals(1, left) // Lens; the empty one is Nova's "none", left as Odfiz has it
     }
 
     @Test
@@ -528,7 +528,7 @@ class LauncherImportTest {
         assertEquals(setOf("a/A#0"), d.hidden)
         assertEquals(mapOf("a/A#0" to "Mail"), d.labels)
         assertTrue(
-            "a name given in Vulcan stays",
+            "a name given in Odfiz stays",
             ImportedDrawer(labels = mapOf("a/A#0" to "Mail"))
                 .installedOnly(setOf("a/A#0"), setOf("a/A#0"))
                 .labels

@@ -71,7 +71,7 @@ class PersonaCardProvider : ContentProvider() {
                 .toTypedArray()
         val f = file(uri) ?: return MatrixCursor(columns)
         return MatrixCursor(columns).apply {
-            addRow(columns.map { if (it == OpenableColumns.DISPLAY_NAME) "Vulcan-Persona.png" else f.length() })
+            addRow(columns.map { if (it == OpenableColumns.DISPLAY_NAME) "Odfiz-Persona.png" else f.length() })
         }
     }
 

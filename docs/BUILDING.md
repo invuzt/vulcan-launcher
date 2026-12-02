@@ -1,4 +1,4 @@
-# Building Vulcan
+# Building Odfiz
 
 Requirements (macOS, Homebrew):
 
@@ -22,7 +22,7 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Press Home on the phone and pick **Vulcan**.
+Press Home on the phone and pick **Odfiz**.
 
 On-device gesture check (13 gestures with real multi-touch events, and an icon long-press that must not fire one) and Nova-import check:
 
@@ -53,7 +53,7 @@ The helper starts again automatically when Android CLI needs it.
 
 Scenario flows in `flows/`, run with [Maestro](https://maestro.mobile.dev) (`brew install mobile-dev-inc/tap/maestro`). Install the debug APK first. The flows match English labels. Maestro sends analytics unless the variable below is set.
 
-Flows tagged `edits` (removing and renaming icons, lock layout, pages, widget picker, hiding, sorting, folders, tabs, drawer style, dock settings, app info) start from a wiped, fresh-install layout. They run on the emulators; on a phone you use, leave them out with `--exclude-tags edits`. The others never stop or wipe Vulcan.
+Flows tagged `edits` (removing and renaming icons, lock layout, pages, widget picker, hiding, sorting, folders, tabs, drawer style, dock settings, app info) start from a wiped, fresh-install layout. They run on the emulators; on a phone you use, leave them out with `--exclude-tags edits`. The others never stop or wipe Odfiz.
 
 ```sh
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17 MAESTRO_CLI_NO_ANALYTICS=1
@@ -69,21 +69,22 @@ Each flow in `flows/` is one scenario; shared steps live in `flows/common/` (not
 `./gradlew assembleRelease` signs the APK when a git-ignored `keystore.properties` sits in the repo root:
 
 ```
-storeFile=/absolute/path/to/vulcan-release.jks
+storeFile=/absolute/path/to/odfiz-release.p12
+storeType=PKCS12
 storePassword=…
-keyAlias=vulcan
+keyAlias=odfiz
 keyPassword=…
 ```
 
-Without it the release APK is built unsigned. Publish it as `vulcan-launcher.apk` on a GitHub release so the README's "latest" download link keeps working.
+Without it the release APK is built unsigned. Publish it as `odfiz.apk` on a GitHub release so the README's "latest" download link keeps working. The fork's Actions workflow does this with the repository secrets instead of a local keystore.
 
 Commit the version bump and changelog, tag that commit, and then run `./gradlew clean assembleRelease` from the tagged checkout. AGP embeds the current Git revision in `META-INF/version-control-info.textproto`; building before committing embeds the previous revision and prevents F-Droid from reproducing the published APK. Verify a separate clean, unsigned build of the tag with `apksigcopier compare --unsigned <signed-apk> <unsigned-apk>` before uploading the APK and its `SHA256SUMS`.
 
 Keep both dependenciesInfo options disabled in app/build.gradle.kts. AGP otherwise adds encrypted dependency metadata to the APK signing block, which F-Droid rejects. Run `fdroid scanner --exit-code <signed-apk>` before publishing.
 
-## F-Droid
+## Signed builds in GitHub Actions
 
-F-Droid builds each version tag itself and checks it against the published APK, so a release is only accepted if the steps above reproduce it. The recipe is [docs/fdroid/dev.vulcanlauncher.yml](fdroid/dev.vulcanlauncher.yml), and changes go through the fork [bizzaretor/fdroiddata](https://gitlab.com/bizzaretor/fdroiddata) (branch dev.vulcanlauncher): update the existing merge request rather than opening a new one. IzzyOnDroid isn't an option while its inclusion policy rejects AI-written app code.
+This fork is not published on F-Droid. Push to `main` or run **Build personal APK** from the Actions tab: the workflow reads `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` from repository secrets, builds `assembleRelease`, verifies the signature, and uploads the APK as the `odfiz-release` artifact. The keystore and its passwords stay on your machine and in GitHub secrets; never commit them.
 
 ## Logo exports
 

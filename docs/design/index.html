@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vulcan designer</title>
-<meta name="description" content="Tweak Vulcan Launcher's settings with a live preview, then import the style on your phone. Runs in your browser; nothing is uploaded.">
+<title>Odfiz designer</title>
+<meta name="description" content="Tweak Odfiz Launcher's settings with a live preview, then import the style on your phone. Runs in your browser; nothing is uploaded.">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,8 +275,8 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../"><img src="../icon.png" alt="Vulcan home"></a>
-  <h1>Vulcan designer</h1>
+  <a class="brand" href="../"><img src="../icon.png" alt="Odfiz home"></a>
+  <h1>Odfiz designer</h1>
   <div class="tools">
     <button class="btn ghost" id="openBtn" title="Start from a backup made on your phone"><span class="ms" aria-hidden="true">folder_open</span>Open backup</button>
     <input type="file" id="open" accept=".json,application/json" hidden>
@@ -314,7 +314,7 @@
           <button class="link" id="resetAll">Reset all</button>
         </div>
       </div>
-      <p class="how">To use a style on your phone, copy its link and open <b>Settings → Backup &amp; restore → Import from URL</b> in Vulcan. Files stay in your browser.</p>
+      <p class="how">To use a style on your phone, copy its link and open <b>Settings → Backup &amp; restore → Import from URL</b> in Odfiz. Files stay in your browser.</p>
       <div class="tabs" role="tablist" aria-label="Settings categories" id="tabs"></div>
       <div id="groups" role="tabpanel" tabindex="0"></div>
     </div>
@@ -336,7 +336,7 @@
   <h3 id="done-title">Downloaded. Now load it on your phone</h3>
   <ol class="steps">
     <li><span>Get <b id="doneName"></b> onto your phone.</span></li>
-    <li><span>In Vulcan, open <b>Settings → Backup &amp; restore → Restore from a file</b>.</span></li>
+    <li><span>In Odfiz, open <b>Settings → Backup &amp; restore → Restore from a file</b>.</span></li>
     <li><span>Pick the file to restore its layout, settings and drawer data.</span></li>
   </ol>
   <div class="dlg-actions"><button class="btn primary" id="doneClose">Done</button></div>
@@ -365,7 +365,7 @@ const PRESETS = {
   "Big and clear": { cols: "4", rows: "5", iconSize: "72", labelSize: "15", labelFont: "sans-serif-medium", labelLines: "2", dockIconSize: "72", dockCols: "4", drawerCols: "4", drawerIconSize: "68", drawerLabelSize: "15" },
 };
 const LOOK_DETAILS = {
-  "Fresh install": ["Vulcan defaults", "#2B50E8"],
+  "Fresh install": ["Odfiz defaults", "#2B50E8"],
   "Appliance": ["Framed panels", "#E3DFD6"],
   "Calm": ["Unlabelled icons", "#9CBCAE"],
   "Samsung-like": ["Paged app drawer", "#C7B6F2"],
@@ -1084,7 +1084,7 @@ async function openFile(file) {
   const isBackup = isObject(d) && hasBackupLayout(d);
   const isStyle = isObject(d) && !Object.hasOwn(d, "home") && !Object.hasOwn(d, "data") && isObject(d.settings);
   if (d?.format !== "vulcan-backup-2" || (!isBackup && !isStyle) || (d.settings != null && !isObject(d.settings))) {
-    return status(`<span class="err">${esc(file.name)} isn't a Vulcan backup (Settings → Backup & restore → Back up to a file)</span>`);
+    return status(`<span class="err">${esc(file.name)} isn't an Odfiz backup (Settings → Backup & restore → Back up to a file)</span>`);
   }
   if (!isBackup) clearBackupDraft();
   loaded = isBackup ? d : null;
@@ -1139,7 +1139,7 @@ function loadSharedStyle() {
 }
 function aiText() {
   const settings = Object.fromEntries(Object.keys(props).map(k => [k, val(k)]).filter(([k, v]) => isPortableSetting(k, v)));
-  return `I use Vulcan Launcher on Android. Use my current settings below to make this style: <describe the look you want>.
+  return `I use Odfiz Launcher on Android. Use my current settings below to make this style: <describe the look you want>.
 
 Reply with one JSON object in the form {"settings": {...}}. Include only settings you want to change. Use the keys and values in ${PUBLIC_SCHEMA}. Colour settings also accept #RRGGBB.
 
@@ -1208,8 +1208,8 @@ $("#share").onclick = () => {
   const settings = Object.fromEntries(Object.entries(changed()).filter(([k, v]) => isPortableSetting(k, v)));
   // The app only imports links to the canonical Designer, so a copy opened elsewhere (the GitHub Pages mirror) shares that one.
   const url = "https://vulcanlauncher.dev/design/#s=" + encodeHash(settings);
-  const copyManually = () => prompt("Copy this style link. In Vulcan, open Backup & restore → Import from URL.", url);
-  if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("Link copied. In Vulcan, open Backup & restore → Import from URL."), copyManually);
+  const copyManually = () => prompt("Copy this style link. In Odfiz, open Backup & restore → Import from URL.", url);
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("Link copied. In Odfiz, open Backup & restore → Import from URL."), copyManually);
   else copyManually();
 };
 $("#ai").onclick = () => {

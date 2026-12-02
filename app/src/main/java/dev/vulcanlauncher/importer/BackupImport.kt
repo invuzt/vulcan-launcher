@@ -19,7 +19,7 @@ import kotlin.math.roundToInt
 
 // Importing another launcher's backup: the shared part. Each format (ImportFavorites.kt, ImportInfoPb.kt,
 // ImportJsonTables.kt)
-// reads its files into Launcher3-style rows; [importToItems] turns them into Vulcan items.
+// reads its files into Launcher3-style rows; [importToItems] turns them into Odfiz items.
 
 /** One `favorites` row. [container]: -100 desktop, -101 dock, otherwise the _id of the folder it is in. */
 data class ImportRow(
@@ -86,14 +86,14 @@ fun widgetSlot(provider: String, user: Long = 0L): Item? =
 const val RESTORING_WIDGETS = "restoringWidgets"
 
 /**
- * In Store.data: set by a restore or import made while Vulcan isn't the default home app, until its shortcuts are
+ * In Store.data: set by a restore or import made while Odfiz isn't the default home app, until its shortcuts are
  * pinned (#103).
  */
 const val REPIN_SHORTCUTS = "repinShortcuts"
 
 /**
  * Result of converting an imported layout: items, whether it uses half cells, how many rows couldn't be brought over
- * (the other launcher's own, or nothing in Vulcan to hold them) and how many were left out as their app isn't on this
+ * (the other launcher's own, or nothing in Odfiz to hold them) and how many were left out as their app isn't on this
  * phone.
  */
 class ImportedLayout(val items: List<Item>, val subgrid: Boolean, val skipped: Int, val missing: Int = 0) {
@@ -102,7 +102,7 @@ class ImportedLayout(val items: List<Item>, val subgrid: Boolean, val skipped: I
 }
 
 /**
- * Converts imported rows to Vulcan items. [screenRank] maps screen _id → page index. Widgets become [widgetSlot]s:
+ * Converts imported rows to Odfiz items. [screenRank] maps screen _id → page index. Widgets become [widgetSlot]s:
  * their IDs belong to the other launcher's widget host, so new ones are made in their place. Dock positions past
  * [dockCols] go to later dock pages.
  */
@@ -231,7 +231,7 @@ fun prefValues(xml: String): Map<String, String> {
 }
 
 /**
- * Vulcan setting [ours] set to [n], kept within what the setting allows (a value outside it shows wrong in settings and
+ * Odfiz setting [ours] set to [n], kept within what the setting allows (a value outside it shows wrong in settings and
  * is refused by a later restore); null for no number.
  */
 fun setting(ours: String, n: Int?): Pair<String, String>? {
@@ -240,7 +240,7 @@ fun setting(ours: String, n: Int?): Pair<String, String>? {
 }
 
 /**
- * Vulcan setting [ours] set to [v] if it takes that value (see [Choice.accepts]); null for null or a value it doesn't.
+ * Odfiz setting [ours] set to [v] if it takes that value (see [Choice.accepts]); null for null or a value it doesn't.
  */
 fun choice(ours: String, v: String?): Pair<String, String>? =
     choiceOf(ours)!!.let { c -> v?.takeIf(c::accepts)?.let { ours to it } }
@@ -273,7 +273,7 @@ fun withoutMissingApps(settings: Map<String, String>, installed: Set<String>): P
     return settings - gone to gone.size
 }
 
-/** Vulcan settings from a favorites backup's preferences XML (only the grid and page settings carry over). */
+/** Odfiz settings from a favorites backup's preferences XML (only the grid and page settings carry over). */
 fun importedPrefs(xml: String): Map<String, String> {
     val values = prefValues(xml).toMutableMap()
     // Nova 8 keeps a grid as one "ROWSxCOLS" ("6x5 subgrid") and the page count under another name; older Novas had a
@@ -330,7 +330,7 @@ const val MAX_IMPORT_ROWS = 5000
 /** A launcher backup's files by base name (no path from the archive is ever used), only those a format reads. */
 class BackupArchive(
     val files: Map<String, ByteArray>,
-    /** Not a zip but a JSON text: a Vulcan backup picked here. */
+    /** Not a zip but a JSON text: an Odfiz backup picked here. */
     val isJson: Boolean = false,
 ) {
     operator fun get(name: String) = files[name]
@@ -397,7 +397,7 @@ class ImportedDrawer(
 
 /**
  * Only the apps installed here: a hidden flag or a name for an app this phone doesn't have would sit in the settings
- * forever and pile up import after import. Groups left with no apps go too. Apps already [named] in Vulcan keep that
+ * forever and pile up import after import. Groups left with no apps go too. Apps already [named] in Odfiz keep that
  * name.
  */
 fun ImportedDrawer.installedOnly(installed: Set<String>, named: Set<String> = emptySet()) =
@@ -408,8 +408,8 @@ fun ImportedDrawer.installedOnly(installed: Set<String>, named: Set<String> = em
     )
 
 /**
- * What an import read: the layout, Vulcan settings, the launcher's name (R.string), whether it came from a newer
- * version than this reads, its drawer, and how many of its gestures do something Vulcan has no action for.
+ * What an import read: the layout, Odfiz settings, the launcher's name (R.string), whether it came from a newer
+ * version than this reads, its drawer, and how many of its gestures do something Odfiz has no action for.
  */
 class ImportedBackup(
     val layout: ImportedLayout,
@@ -421,9 +421,9 @@ class ImportedBackup(
 )
 
 /**
- * Gesture settings from another launcher's [values] (its key to its value), [keys] giving the Vulcan setting for each
- * of its keys and [action] the Vulcan action for a value, null for one Vulcan doesn't have. Returns the settings and
- * how many gestures were left out. A key the backup doesn't hold keeps Vulcan's setting.
+ * Gesture settings from another launcher's [values] (its key to its value), [keys] giving the Odfiz setting for each
+ * of its keys and [action] the Odfiz action for a value, null for one Odfiz doesn't have. Returns the settings and
+ * how many gestures were left out. A key the backup doesn't hold keeps Odfiz's setting.
  */
 fun gestureSettings(
     values: Map<String, String>,
@@ -448,7 +448,7 @@ class ImportProblem(message: String) : Exception(message)
 interface BackupFormat {
     /** The launcher's name, shown in the review. */
     val name: Int
-    /** Whether [name] is in the list of launchers Vulcan says it imports from; false for a catch-all. */
+    /** Whether [name] is in the list of launchers Odfiz says it imports from; false for a catch-all. */
     val listed: Boolean
         get() = true
 
@@ -465,7 +465,7 @@ interface BackupFormat {
 /** In order: the first that matches reads the file (favorites databases are last, as other formats hold one too). */
 val BACKUP_FORMATS = listOf<BackupFormat>(InfoPbFormat, JsonTablesFormat, NovaFormat, Launcher3Format)
 
-/** The launchers Vulcan imports from, for the user: "Lawnchair, Nova or Octopi". */
+/** The launchers Odfiz imports from, for the user: "Lawnchair, Nova or Octopi". */
 fun Context.importLaunchers(): String {
     val names = BACKUP_FORMATS.filter { it.listed }.map { getString(it.name) }.sorted()
     return if (names.size < 2) names.joinToString()

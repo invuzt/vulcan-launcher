@@ -1,6 +1,6 @@
-<p>Faites de votre écran d’accueil Android celui qui vous ressemble avec Vulcan : un lanceur personnalisable, sans pub, sans traceur, sans analyse et sans autorisation d’accès à internet.</p>
+<p>Faites de votre écran d’accueil Android celui qui vous ressemble avec Odfiz : un lanceur personnalisable, sans pub, sans traceur, sans analyse et sans autorisation d’accès à internet.</p>
 
-<p>Organisez vos applis et vos widgets, rangez votre tiroir d’applis et choisissez une apparence qui s’accorde à votre fond d’écran. Vulcan fonctionne entièrement sur votre appareil et ne demande aucun compte.</p>
+<p>Organisez vos applis et vos widgets, rangez votre tiroir d’applis et choisissez une apparence qui s’accorde à votre fond d’écran. Odfiz fonctionne entièrement sur votre appareil et ne demande aucun compte.</p>
 
 <ul>
 <li><b>Votre disposition :</b> grilles d’accueil jusqu’à 12 × 12, jusqu’à 9 pages, effets de transition entre les pages, positionnement en demi-cellule, un dock avec ses propres pages que vous pouvez masquer, et des widgets à redimensionner, empiler ou faire se chevaucher. Verrouillez votre disposition pour éviter les modifications accidentelles.</li>
@@ -14,10 +14,10 @@
 <li><b>Sauvegardes locales :</b> exportez et restaurez votre configuration dans un fichier JSON lisible.</li>
 </ul>
 
-<p><b>Confidentialité et accès facultatifs</b><br>Vulcan n’a ni autorisation d’accès à internet ni SDK de suivi. Les contacts, le calendrier et la position approximative sont facultatifs et utilisés localement pour les fonctions que vous activez. L’accès aux notifications est facultatif et sert aux pastilles, aux aperçus et aux commandes de médias. Les sauvegardes vont à l’emplacement que vous choisissez. Des applis externes gèrent la recherche web et vocale lorsque vous les sollicitez.</p>
+<p><b>Confidentialité et accès facultatifs</b><br>Odfiz n’a ni autorisation d’accès à internet ni SDK de suivi. Les contacts, le calendrier et la position approximative sont facultatifs et utilisés localement pour les fonctions que vous activez. L’accès aux notifications est facultatif et sert aux pastilles, aux aperçus et aux commandes de médias. Les sauvegardes vont à l’emplacement que vous choisissez. Des applis externes gèrent la recherche web et vocale lorsque vous les sollicitez.</p>
 
-<p><b>Service d’accessibilité</b><br>Vulcan utilise l’API AccessibilityService uniquement pour les actions système que vous déclenchez par des gestes ou des raccourcis : verrouiller l’écran, applis récentes, notifications, réglages rapides et menu d’alimentation. Il ne peut pas lire le contenu de l’écran et n’enregistre pas les interactions, ne collecte ni ne partage aucune donnée personnelle. Cet accès est facultatif et peut être désactivé dans les paramètres Android.</p>
+<p><b>Service d’accessibilité</b><br>Odfiz utilise l’API AccessibilityService uniquement pour les actions système que vous déclenchez par des gestes ou des raccourcis : verrouiller l’écran, applis récentes, notifications, réglages rapides et menu d’alimentation. Il ne peut pas lire le contenu de l’écran et n’enregistre pas les interactions, ne collecte ni ne partage aucune donnée personnelle. Cet accès est facultatif et peut être désactivé dans les paramètres Android.</p>
 
-<p>Nécessite Android 8 ou une version ultérieure. Choisissez Vulcan dans Paramètres Android &gt; Applications &gt; Applications par défaut &gt; Application d’accueil. Vous pouvez revenir à un autre lanceur à tout moment.</p>
+<p>Nécessite Android 8 ou une version ultérieure. Choisissez Odfiz dans Paramètres Android &gt; Applications &gt; Applications par défaut &gt; Application d’accueil. Vous pouvez revenir à un autre lanceur à tout moment.</p>
 
 <p>Logiciel libre sous licence MIT. Assistance : krishnanunnir97@gmail.com</p>

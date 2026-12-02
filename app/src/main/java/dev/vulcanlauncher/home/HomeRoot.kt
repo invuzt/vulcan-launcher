@@ -146,7 +146,7 @@ class HomeRoot(private val a: MainActivity) : FrameLayout(a) {
     }
 
     /**
-     * Vulcan is the default home: its exclusion rects are exempt from the system's 200 dp cap. Checked on each resume.
+     * Odfiz is the default home: its exclusion rects are exempt from the system's 200 dp cap. Checked on each resume.
      */
     var defaultHome = true
 

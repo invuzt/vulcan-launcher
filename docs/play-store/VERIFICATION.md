@@ -1,6 +1,6 @@
 # Google Play preparation verification
 
-Verified 7 November 2026. Vulcan 0.30 (22), package `dev.vulcanlauncher`, min SDK 26, target/compile SDK 36.
+Verified 7 November 2026. Odfiz 0.30 (22), package `com.invuzt.odfiz`, min SDK 26, target/compile SDK 36.
 
 ## Build and automated checks
 
@@ -42,13 +42,13 @@ Both test emulators were stopped after verification. Android 8, physical-device 
 
 ## Public policy and registration
 
-Privacy URL: https://bizzaretor.com/vulcan-launcher/privacy.html
+Privacy URL: https://github.com/invuzt/vulcan-launcher/blob/main/docs/privacy.html
 
 Published commit: `b16cf39a01fa8a0b33cadb2d83eaf33fede0e1e1`. Pages deployment succeeded; HTTP 200 and app/developer/contact content verified.
 
-Public support email: `krishnanunnir97@gmail.com`.
+Public support email: `open an issue at https://github.com/invuzt/vulcan-launcher/issues`.
 
-Personal developer registration was opened and public developer name **Vulcan Launcher** entered. The form is at **Create or select payments profile**. No developer account has been created, terms accepted, registration fee paid, signing key transferred, app uploaded, tester invitations sent or production release submitted. Google registration/verification and the required 12-tester, 14-day closed test remain.
+Personal developer registration was opened and public developer name **Odfiz Launcher** entered. The form is at **Create or select payments profile**. No developer account has been created, terms accepted, registration fee paid, signing key transferred, app uploaded, tester invitations sent or production release submitted. Google registration/verification and the required 12-tester, 14-day closed test remain.
 
 Other repository changes remain local and uncommitted. Existing unrelated work was retained. The public privacy HTML is the only file published to GitHub during this task. For GitHub/F-Droid releases, follow the clean tagged reproducibility process before publishing a release APK.
 

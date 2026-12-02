@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="action_service_description">Permite que o Vulcan bloqueie a tela, abra aplicativos recentes, configurações rápidas e o menu de energia a partir de um gesto. Ele não lê o conteúdo da tela.</string>
+    <string name="action_service_description">Permite que o Odfiz bloqueie a tela, abra aplicativos recentes, configurações rápidas e o menu de energia a partir de um gesto. Ele não lê o conteúdo da tela.</string>
     <string name="set_cols">Colunas</string>
     <string name="set_rows">Linhas</string>
     <string name="set_pages">Páginas</string>
@@ -360,25 +360,25 @@
     <string name="permissions">Permissões</string>
     <string name="permissions_info">O que o launcher pode acessar</string>
     <string name="default_home">Aplicativo inicial padrão</string>
-    <string name="default_home_info">Definir o Vulcan como sua tela inicial</string>
-    <string name="default_home_is">O Vulcan é a sua tela inicial</string>
+    <string name="default_home_info">Definir o Odfiz como sua tela inicial</string>
+    <string name="default_home_is">O Odfiz é a sua tela inicial</string>
     <string name="choose_hidden_apps">Escolher aplicativos ocultos</string>
     <string name="default_page_one">Adicione uma página para escolher uma</string>
     <string name="restart">Reiniciar Launcher</string>
     <string name="about">Sobre</string>
     <string name="contributors">Contribuidores</string>
-    <string name="contrib_info">As pessoas que constroem o Vulcan</string>
-    <string name="contrib_thanks">Obrigado a todos que ajudaram a criar o Vulcan.</string>
+    <string name="contrib_info">As pessoas que constroem o Odfiz</string>
+    <string name="contrib_thanks">Obrigado a todos que ajudaram a criar o Odfiz.</string>
     <string name="contrib_creator">Criador</string>
     <string name="contrib_translations">Traduções para alemão e russo</string>
     <string name="contrib_testing">Testes no F-Droid e relatos de regressão</string>
     <string name="contrib_feedback">Feedback de usabilidade e ideias de recursos</string>
     <string name="persona_architect">O Arquiteto</string>
-    <string name="persona_architect_line">Assentou cada tijolo do Vulcan.</string>
+    <string name="persona_architect_line">Assentou cada tijolo do Odfiz.</string>
     <string name="persona_polyglot">O Poliglota</string>
-    <string name="persona_polyglot_line">Ensinou alemão e russo ao Vulcan.</string>
+    <string name="persona_polyglot_line">Ensinou alemão e russo ao Odfiz.</string>
     <string name="persona_architect_signature">Transforma uma tela em branco em um lar.</string>
-    <string name="persona_polyglot_signature">Faz o Vulcan se sentir em casa em mais idiomas.</string>
+    <string name="persona_polyglot_signature">Faz o Odfiz se sentir em casa em mais idiomas.</string>
     <string name="persona_bug_hunter">O Caçador de Bugs</string>
     <string name="persona_bug_hunter_line">Encontrou os bugs escondidos entre os gestos.</string>
     <string name="persona_bug_hunter_signature">Um olhar atento, um relato claro e mais um teste.</string>
@@ -388,9 +388,9 @@
     <string name="persona_hint">Toque em um contribuidor para conhecer sua persona.</string>
     <string name="persona_close">Fechar</string>
     <string name="persona_share">Compartilhar persona</string>
-    <string name="persona_share_text">%1$s é %2$s. %3$s\n\nConheça as pessoas por trás do Vulcan: Configurações → Contribuidores.\nhttps://github.com/krishnanunnir/vulcan-launcher</string>
+    <string name="persona_share_text">%1$s é %2$s. %3$s\n\nConheça as pessoas por trás do Odfiz: Configurações → Contribuidores.\nhttps://github.com/invuzt/vulcan-launcher</string>
     <string name="persona_share_failed">Não foi possível compartilhar a persona. Tente novamente.</string>
-    <string name="persona_card_brand">Vulcan / Contribuidores</string>
+    <string name="persona_card_brand">Odfiz / Contribuidores</string>
     <string name="persona_card_footer">Uma pessoa por trás da sua tela inicial.</string>
     <string name="persona_card_description">%1$s, %2$s. %3$s</string>
     <string name="version">Versão %1$s</string>
@@ -442,10 +442,10 @@
     <string name="reset">Restaurar</string>
     <string name="import_failed">Falha na importação: %1$s</string>
     <string name="import_">Importar</string>
-    <string name="picker_restarted">O Vulcan reiniciou enquanto o seletor estava aberto. Tente novamente</string>
+    <string name="picker_restarted">O Odfiz reiniciou enquanto o seletor estava aberto. Tente novamente</string>
     <string name="no_web_search_app">Nenhum aplicativo lida com pesquisa na web</string>
     <string name="cant_open">Não é possível abrir %1$s</string>
-    <string name="shortcut_unavailable">O atalho não está disponível (defina o Vulcan como launcher padrão)</string>
+    <string name="shortcut_unavailable">O atalho não está disponível (defina o Odfiz como launcher padrão)</string>
     <string name="cant_open_activity">Não é possível abrir esta atividade</string>
     <string name="app_not_installed">O aplicativo não está instalado</string>
     <string name="move_to_page">Mover para a página</string>
@@ -476,7 +476,7 @@
     <string name="app_shortcut">Atalho de aplicativo</string>
     <string name="app_shortcut_item">Atalho do aplicativo…</string>
     <string name="no_app_shortcuts">%1$s não tem atalhos</string>
-    <string name="shortcut_requires_home">Defina o Vulcan como seu aplicativo inicial padrão para adicionar atalhos de aplicativos.</string>
+    <string name="shortcut_requires_home">Defina o Odfiz como seu aplicativo inicial padrão para adicionar atalhos de aplicativos.</string>
     <string name="activity">Atividade</string>
     <string name="add_to_home">Adicionar à tela inicial</string>
     <string name="work_app">%1$s (trabalho)</string>
@@ -488,12 +488,12 @@
     <string name="no_app_handles">Nenhum aplicativo lida com isso</string>
     <string name="no_voice_app">Nenhum aplicativo de voz instalado. Instale um aplicativo de conversão de voz em texto para pesquisar por voz.</string>
     <string name="accessibility_title">Ativar o serviço de acessibilidade</string>
-    <string name="accessibility_text">O Vulcan usa a API AccessibilityService apenas quando você aciona um gesto ou atalho para bloquear a tela, abrir aplicativos recentes, notificações, configurações rápidas ou o menu de energia.\n\nO serviço não lê o conteúdo da tela, não grava suas interações nem coleta ou compartilha dados pessoais. Ele executa apenas a ação solicitada. O acesso é opcional; o restante do launcher funciona sem ele. Você pode desativá-lo a qualquer momento nas configurações de Acessibilidade do Android.\n\nToque em Concordar e abrir configurações para continuar e, em seguida, ative as ações do Vulcan.</string>
+    <string name="accessibility_text">O Odfiz usa a API AccessibilityService apenas quando você aciona um gesto ou atalho para bloquear a tela, abrir aplicativos recentes, notificações, configurações rápidas ou o menu de energia.\n\nO serviço não lê o conteúdo da tela, não grava suas interações nem coleta ou compartilha dados pessoais. Ele executa apenas a ação solicitada. O acesso é opcional; o restante do launcher funciona sem ele. Você pode desativá-lo a qualquer momento nas configurações de Acessibilidade do Android.\n\nToque em Concordar e abrir configurações para continuar e, em seguida, ative as ações do Odfiz.</string>
     <string name="agree_open_settings">Concordar e abrir configurações</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="backup_saved">Backup salvo</string>
     <string name="backup_failed">Falha no backup: %1$s</string>
-    <string name="skipped_settings">Configurações ignoradas com valores que o Vulcan não pode usar: %1$s</string>
+    <string name="skipped_settings">Configurações ignoradas com valores que o Odfiz não pode usar: %1$s</string>
     <string name="now_media">Mídia</string>
     <string name="now_notification_access">Ativar acesso às notificações</string>
     <string name="now_playing">Tocando</string>
@@ -585,12 +585,12 @@
     <string name="page_of">Página %1$d de %2$d</string>
     <string name="not_launcher_backup">Não é um backup do %1$s</string>
     <string name="list_or">%1$s ou %2$s</string>
-    <string name="not_vulcan_backup">Não é um backup do Vulcan</string>
+    <string name="not_vulcan_backup">Não é um backup do Odfiz</string>
     <string name="backup_too_large">O arquivo é muito grande para ser um backup</string>
     <string name="auto_backup_not_saved">O backup automático não pôde ser salvo.</string>
     <string name="restore_not_saved">A configuração restaurada não pôde ser salva</string>
-    <string name="badge_service_label">Selos do Vulcan</string>
-    <string name="action_service_label">Ações do Vulcan</string>
+    <string name="badge_service_label">Selos do Odfiz</string>
+    <string name="action_service_label">Ações do Odfiz</string>
     <plurals name="filter_icons">
         <item quantity="one">Filtrar %1$d ícone</item>
         <item quantity="other">Filtrar %1$d ícones</item>
@@ -647,7 +647,7 @@
     <string name="no_work_profile">Sem perfil de trabalho</string>
     <string name="work_paused">Perfil de trabalho pausado</string>
     <string name="work_resumed">Perfil de trabalho ativo</string>
-    <string name="work_needs_home">Defina o Vulcan como seu aplicativo de início para pausar os aplicativos de trabalho</string>
+    <string name="work_needs_home">Defina o Odfiz como seu aplicativo de início para pausar os aplicativos de trabalho</string>
     <string name="work_refused">O Android não alterou o perfil de trabalho</string>
     <string name="no_flashlight">Nenhuma lanterna disponível no momento</string>
     <string name="name">Nome</string>
@@ -662,7 +662,7 @@
     <string name="restore_auto">Backup automático</string>
     <string name="restore_auto_info">Salvo em %1$s</string>
     <string name="restore_auto_none">Nenhum backup automático ainda</string>
-    <string name="restore_auto_none_info">O Vulcan salva um por dia neste aparelho e mantém os três últimos</string>
+    <string name="restore_auto_none_info">O Odfiz salva um por dia neste aparelho e mantém os três últimos</string>
     <string name="restore_auto_confirm">Substituir o layout e as configurações pelo backup automático de %1$s?</string>
     <string name="restore">Restaurar</string>
     <string name="share_style_link">Compartilhar como URL</string>
@@ -671,11 +671,11 @@
     <string name="share_style_copy">Copiar link</string>
     <string name="share_style_send">Compartilhar</string>
     <string name="apply_style_link">Importar de URL</string>
-    <string name="apply_style_info">Cole um link do Vulcan ou do Vulcan Designer</string>
+    <string name="apply_style_info">Cole um link do Odfiz ou do Odfiz Designer</string>
     <string name="apply_style_hint">Cole o link de estilo</string>
     <string name="apply_style_paste">Colar</string>
     <string name="apply_style_review">Verificar</string>
-    <string name="apply_style_invalid">Cole um link de estilo válido do Vulcan Designer.</string>
+    <string name="apply_style_invalid">Cole um link de estilo válido do Odfiz Designer.</string>
     <string name="apply_style_empty_clipboard">Não há nenhum link na área de transferência.</string>
     <string name="apply_style_no_changes">Nenhuma configuração para alterar neste link</string>
     <string name="apply_style_apply">Aplicar</string>
@@ -687,7 +687,7 @@
     <string name="import_launcher_backup">Importar de outro launcher</string>
     <string name="import_launcher_backup_info">Um arquivo de backup do %1$s</string>
     <string name="reset_defaults_info">Remove todas as configurações e todo o layout da tela inicial</string>
-    <string name="perm_intro">O Vulcan nunca acessa a internet. Estas opções permitem que ele faça mais, e cada uma funciona apenas após você permitir nas configurações do Android.</string>
+    <string name="perm_intro">O Odfiz nunca acessa a internet. Estas opções permitem que ele faça mais, e cada uma funciona apenas após você permitir nas configurações do Android.</string>
     <string name="perm_count">%1$d de %2$d permitidas</string>
     <string name="perm_notifications">Acesso às notificações</string>
     <string name="perm_notifications_info">Selos e notificações no menu de toque longo</string>
@@ -711,13 +711,13 @@
     <string name="welcome_tagline">Uma tela inicial sem acesso à internet. Nada do que ela faz pode sair do seu aparelho.</string>
     <string name="welcome_begin">Começar</string>
     <string name="welcome_home_title">Faça dela a sua tela inicial</string>
-    <string name="welcome_home_body">O Vulcan abre quando você toca em Início. Você pode voltar atrás a qualquer momento nas configurações do Android.</string>
+    <string name="welcome_home_body">O Odfiz abre quando você toca em Início. Você pode voltar atrás a qualquer momento nas configurações do Android.</string>
     <string name="welcome_home_set">Definir como aplicativo inicial</string>
     <string name="welcome_not_now">Agora não</string>
     <string name="welcome_setup_title">Traga sua tela inicial</string>
     <string name="welcome_setup_body">Escolha um backup do %1$s e seus aplicativos, pastas, doca, grade e widgets serão importados.</string>
     <string name="welcome_import">Importar de outro launcher</string>
-    <string name="welcome_restore">Restaurar um backup do Vulcan</string>
+    <string name="welcome_restore">Restaurar um backup do Odfiz</string>
     <string name="welcome_fresh">Começar do zero</string>
     <string name="widget_slot_add">Toque para adicionar</string>
     <string name="widget_slot_missing">Aplicativo não instalado</string>
@@ -725,15 +725,15 @@
     <string name="widget_slot_describe">Adicionar o widget %1$s</string>
     <string name="review_title">Sua tela inicial do %1$s</string>
     <string name="review_another">Escolher outro arquivo</string>
-    <string name="import_is_vulcan">Isto é um backup do Vulcan: use “Restaurar de um arquivo”.</string>
-    <string name="import_unknown_shape">Parece um backup do %1$s que o Vulcan não consegue ler, talvez de uma versão mais nova do %1$s</string>
+    <string name="import_is_vulcan">Isto é um backup do Odfiz: use “Restaurar de um arquivo”.</string>
+    <string name="import_unknown_shape">Parece um backup do %1$s que o Odfiz não consegue ler, talvez de uma versão mais nova do %1$s</string>
     <string name="import_no_layout">Este backup do %1$s não tem tela inicial</string>
     <string name="import_nothing">Nenhum aplicativo deste backup está neste aparelho</string>
     <string name="review_grid">%1$d × %2$d</string>
     <string name="review_grid_half">, meias células</string>
     <string name="review_grid_start">, começa na página %1$d</string>
-    <string name="review_kept">Seu pacote de ícones, tema e outras configurações do Vulcan ficam como estão.</string>
-    <string name="review_newer">Este backup é de uma versão do %1$s mais nova do que o Vulcan conhece. Confira a prévia antes de importar.</string>
+    <string name="review_kept">Seu pacote de ícones, tema e outras configurações do Odfiz ficam como estão.</string>
+    <string name="review_newer">Este backup é de uma versão do %1$s mais nova do que o Odfiz conhece. Confira a prévia antes de importar.</string>
     <string name="review_row_renamed">Apps renomeados</string>
     <plurals name="review_tabs"><item quantity="one">%1$d aba</item><item quantity="other">%1$d abas</item></plurals>
     <plurals name="review_gestures"><item quantity="one">%1$d gesto</item><item quantity="other">%1$d gestos</item></plurals>
@@ -756,8 +756,8 @@
     <plurals name="review_folders"><item quantity="one">%1$d pasta</item><item quantity="other">%1$d pastas</item></plurals>
     <plurals name="review_pages"><item quantity="one">%1$d página</item><item quantity="other">%1$d páginas</item></plurals>
     <plurals name="widgets_title"><!-- one also covers 0 in Portuguese; that rare case reads singular in English too --><item quantity="one" tools:ignore="ImpliedQuantity">Restaurar seu widget</item><item quantity="other">Restaurar seus %1$d widgets</item></plurals>
-    <string name="widgets_body">O Android pergunta uma vez antes de o Vulcan poder exibir widgets. Marque esta caixa e os demais voltarão sozinhos.</string>
-    <string name="widgets_always">Permitir sempre ao Vulcan</string>
+    <string name="widgets_body">O Android pergunta uma vez antes de o Odfiz poder exibir widgets. Marque esta caixa e os demais voltarão sozinhos.</string>
+    <string name="widgets_always">Permitir sempre ao Odfiz</string>
     <string name="widgets_continue">Continuar</string>
     <string name="widgets_skip">Pular por enquanto</string>
     <!-- App drawer › Tabs and Folders -->

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Put a configuration backed up from the test device back and restart Vulcan.
+# Put a configuration backed up from the test device back and restart Odfiz.
 # Usage: ./restore.sh [backup-dir]   (default: ./backup-prefs; expects shared_prefs/*.xml and files/*)
 set -e
 [ -n "$ANDROID_SERIAL" ] || adb devices | awk 'NR > 1 && NF { n++ } END { exit n > 1 }' || { echo "More than one device attached: set ANDROID_SERIAL (adb devices -l)" >&2; exit 1; }
@@ -20,4 +20,4 @@ for f in "$DIR"/files/*; do
 done
 adb shell "am force-stop $PKG"; sleep 1.5
 adb shell "am start -n $PKG/.MainActivity" >/dev/null
-echo "Restored $DIR and restarted Vulcan."
+echo "Restored $DIR and restarted Odfiz."

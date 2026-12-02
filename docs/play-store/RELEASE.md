@@ -1,4 +1,4 @@
-# Vulcan Google Play release
+# Odfiz Google Play release
 
 Prepared 7 November 2026. This is a submission kit, not evidence of Play approval or publication.
 
@@ -6,9 +6,9 @@ Prepared 7 November 2026. This is a submission kit, not evidence of Play approva
 
 The signed-in Google account currently opens developer registration. The account owner must create the account, review the Developer Distribution Agreement, pay the one-time US$25 registration fee, and complete Google's identity, contact and device verification. Do not send identity documents, payment details, passwords or signing passwords through chat.
 
-Create an **app**, default language **English (United States)**, name **Vulcan**, free, no ads. Package: `dev.vulcanlauncher`. Suggested category: **Personalization**. Public support email: `krishnanunnir97@gmail.com`. Website: `https://vulcanlauncher.dev/`.
+Create an **app**, default language **English (United States)**, name **Odfiz**, free, no ads. Package: `com.invuzt.odfiz`. Suggested category: **Personalization**. Public support email: `open an issue at https://github.com/invuzt/vulcan-launcher/issues`. Website: `https://vulcanlauncher.dev/`.
 
-The owner must confirm the intended audience and distribution countries in Console; those business declarations have not been submitted. Do not invent an IARC rating: complete the questionnaire against the actual app. Vulcan has no accounts, purchases, advertising, user-to-user messaging, or developer-hosted content.
+The owner must confirm the intended audience and distribution countries in Console; those business declarations have not been submitted. Do not invent an IARC rating: complete the questionnaire against the actual app. Odfiz has no accounts, purchases, advertising, user-to-user messaging, or developer-hosted content.
 
 ## Signing — complete before the first upload
 
@@ -46,7 +46,7 @@ This preparation build comes from an uncommitted working checkout. Follow `../BU
 
 Source: `app/src/main/res/raw/privacy_policy.txt`, available offline in **Settings → About → Privacy policy**. The asset script generates the matching `docs/privacy.html` page and the website footer links it.
 
-Intended public URL: `https://bizzaretor.com/vulcan-launcher/privacy.html`. Deploy the page using the existing website's publishing process, then verify that exact URL is public, serves the policy without authentication, and has the correct contact email. A local HTML file or planned URL does not satisfy Console's live URL requirement. The policy page was published in commit `b16cf39a01fa8a0b33cadb2d83eaf33fede0e1e1`; its Pages deployment succeeded, and the public HTTPS URL returned HTTP 200 with the correct app and contact details on 7 November 2026. The local website footer link is prepared but not yet published.
+Intended public URL: `https://github.com/invuzt/vulcan-launcher/blob/main/docs/privacy.html`. Deploy the page using the existing website's publishing process, then verify that exact URL is public, serves the policy without authentication, and has the correct contact email. A local HTML file or planned URL does not satisfy Console's live URL requirement. The policy page was published in commit `b16cf39a01fa8a0b33cadb2d83eaf33fede0e1e1`; its Pages deployment succeeded, and the public HTTPS URL returned HTTP 200 with the correct app and contact details on 7 November 2026. The local website footer link is prepared but not yet published.
 
 ## Data safety and app content answers
 
@@ -57,9 +57,9 @@ Use these as source-reviewed form answers, adjusting to the actual Console quest
 | Collect or share required user data types? | **No**, based on the current app: access and processing stay on-device; no INTERNET permission or telemetry SDKs. |
 | Account creation? | **No account creation**. No account deletion URL applies. Local data deletion is explained in the policy. |
 | Advertising? / Advertising ID? | **No / No**. No ads or AD_ID permission. |
-| App access for reviewers? | All features accessible without login. Optional features require choosing Vulcan as the default home app and granting the relevant Android permission. |
+| App access for reviewers? | All features accessible without login. Optional features require choosing Odfiz as the default home app and granting the relevant Android permission. |
 | Privacy policy | Use the live URL above only after deployment and verification. |
-| Data encryption in transit | No developer-operated data transmission. Follow Console's applicable branch; do not claim an encryption feature Vulcan does not provide. Exported JSON is not encrypted by Vulcan. |
+| Data encryption in transit | No developer-operated data transmission. Follow Console's applicable branch; do not claim an encryption feature Odfiz does not provide. Exported JSON is not encrypted by Odfiz. |
 
 On-device data includes installed app identities and profiles, layout, customizations, local app launch counts, optional contact/calendar data, saved approximate coordinates, active notification content and media metadata. A user-selected document provider can upload exported backups. External apps receive explicit user requests such as web searches, opening contacts and sharing cards. The privacy policy explains these flows; assess Console's user-initiated transfer exceptions against the actual form rather than treating absence of INTERNET as the only evidence.
 
@@ -67,21 +67,21 @@ Sources: [Data safety definitions](https://support.google.com/googleplay/android
 
 ## Accessibility declaration
 
-Vulcan is **not an accessibility tool** and does not set `isAccessibilityTool=true`. Purpose: **App functionality**. Collection/sharing through AccessibilityService: **No**.
+Odfiz is **not an accessibility tool** and does not set `isAccessibilityTool=true`. Purpose: **App functionality**. Collection/sharing through AccessibilityService: **No**.
 
 Suggested explanation:
 
-> Vulcan is an Android home screen. Users can assign gestures or launcher shortcuts to specific Android system actions: screen lock, recent apps, notifications, quick settings and the power menu. The optional accessibility service invokes only the action the user requests using performGlobalAction. It does not retrieve window content, record interactions, or collect or share personal data. Before opening Android Accessibility settings, Vulcan shows a dedicated disclosure with Agree and open settings and Cancel buttons. The launcher remains usable without the service. Users can revoke access in Android settings.
+> Odfiz is an Android home screen. Users can assign gestures or launcher shortcuts to specific Android system actions: screen lock, recent apps, notifications, quick settings and the power menu. The optional accessibility service invokes only the action the user requests using performGlobalAction. It does not retrieve window content, record interactions, or collect or share personal data. Before opening Android Accessibility settings, Odfiz shows a dedicated disclosure with Agree and open settings and Cancel buttons. The launcher remains usable without the service. Users can revoke access in Android settings.
 
-The XML restricts event delivery to Vulcan, `onAccessibilityEvent` is empty, and `canRetrieveWindowContent=false`. Disclose these facts accurately; do not claim Vulcan helps users with disabilities as its primary purpose.
+The XML restricts event delivery to Odfiz, `onAccessibilityEvent` is empty, and `canRetrieveWindowContent=false`. Disclose these facts accurately; do not claim Odfiz helps users with disabilities as its primary purpose.
 
 Google requires a reviewer-accessible demonstration video URL. A roughly 152-second device recording is prepared at `build/play-evidence/accessibility-review.mp4` (included in the submission kit). It shows cancellation, consent, enabling the service and a Recent apps gesture. It still needs a hosted reviewer-accessible URL; it has not been uploaded. The full demonstration checklist is:
 
-1. Open Vulcan; show normal home and drawer operation without accessibility access.
+1. Open Odfiz; show normal home and drawer operation without accessibility access.
 2. In Settings → Gestures & inputs, assign a gesture to Recent apps (or use a preconfigured system-action shortcut).
 3. Trigger the action and show the full disclosure. Tap Cancel and demonstrate the launcher still works.
-4. Trigger it again; tap Agree and open settings. Enable **Vulcan actions** in Android's accessibility screen.
-5. Return to Vulcan and trigger the configured gesture to open Recent apps.
+4. Trigger it again; tap Agree and open settings. Enable **Odfiz actions** in Android's accessibility screen.
+5. Return to Odfiz and trigger the configured gesture to open Recent apps.
 6. Disable the service in Android settings and show that the launcher still works.
 
 Also show Settings → Permissions → Accessibility service opening the same disclosure before enabling access. Add captions or narration explaining the action and the lack of screen-content access. Do not submit a script or local video path in place of a publicly reviewer-accessible video URL.

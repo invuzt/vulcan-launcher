@@ -569,7 +569,7 @@ private fun readPackXml(res: Resources, pkg: String, name: String, read: (XmlPul
         try {
             read(p)
         } catch (e: Exception) {
-            android.util.Log.w("Vulcan", "icon pack $pkg: $name.xml stops early", e)
+            android.util.Log.w("Odfiz", "icon pack $pkg: $name.xml stops early", e)
         }
     val id = res.getIdentifier(name, "xml", pkg)
     if (id != 0)
@@ -692,13 +692,13 @@ fun snapshot(w: Int, h: Int, draw: (Canvas) -> Unit): Bitmap {
 /**
  * Each app's finished icon and label on disk, as Launcher3's IconCache keeps them. Asking the app itself opens its APK,
  * and its resource table stays mapped until a GC (Gmail's is 10 MB): with this, a start opens only apps that changed.
- * An entry holds while the app's APK, Vulcan's own and the system build match, and [looks] ([Icons.signature]) or the
+ * An entry holds while the app's APK, Odfiz's own and the system build match, and [looks] ([Icons.signature]) or the
  * locale.
  */
 class AppCache(context: Context, private val looks: String) {
     private val dir = File(context.cacheDir, "apps")
     private val locale = context.resources.configuration.locales.toLanguageTags()
-    // Vulcan's own APK too: an update that draws icons differently (#92) must not keep serving the old ones.
+    // Odfiz's own APK too: an update that draws icons differently (#92) must not keep serving the old ones.
     private val self by lazy { File(context.applicationInfo.sourceDir).lastModified() }
 
     private fun name(key: String) = key.replace('/', '#')

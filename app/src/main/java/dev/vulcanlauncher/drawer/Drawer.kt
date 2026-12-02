@@ -449,7 +449,7 @@ class Drawer(private val a: MainActivity) {
                         if (opts != null) a.startIntentSender(market, null, 0, 0, 0, opts)
                         else a.startIntentSender(market, null, 0, 0, 0)
                     }
-                        .onFailure { android.util.Log.w("Vulcan", "can't open the app store in Private Space", it) }
+                        .onFailure { android.util.Log.w("Odfiz", "can't open the app store in Private Space", it) }
                 },
             )
         privateBar.addView(
@@ -1385,7 +1385,7 @@ class Drawer(private val a: MainActivity) {
                     a.startActivity(Intent(Intent.ACTION_VIEW, e.uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                     .onFailure {
-                        android.util.Log.w("Vulcan", "can't open contact", it)
+                        android.util.Log.w("Odfiz", "can't open contact", it)
                         a.toast(R.string.cant_open, e.name)
                     }
             is Entry.ActionE -> e.run(v)

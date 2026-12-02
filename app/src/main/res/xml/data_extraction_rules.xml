@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 12 and later: allowBackup="false" stops cloud backup but not a device-to-device transfer, which follows these
-     rules. Nothing of Vulcan's leaves the phone either way; a backup the user saves is the way to move a setup. -->
+     rules. Nothing of Odfiz's leaves the phone either way; a backup the user saves is the way to move a setup. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" path="." />

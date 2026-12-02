@@ -43,7 +43,7 @@ fun MainActivity.launch(a: App, v: View?) {
         launcherApps.startMainActivity(a.info.componentName, a.info.user, bounds(v), launchOptions(v))
     }
         .onFailure {
-            android.util.Log.w("Vulcan", "can't launch ${a.key}", it)
+            android.util.Log.w("Odfiz", "can't launch ${a.key}", it)
             toast(R.string.cant_open, repo.label(a))
         }
         .isSuccess
@@ -53,7 +53,7 @@ fun MainActivity.launch(a: App, v: View?) {
 }
 
 /**
- * ActivityOptions opting in to launching an activity from a PendingIntent / IntentSender while Vulcan is in the
+ * ActivityOptions opting in to launching an activity from a PendingIntent / IntentSender while Odfiz is in the
  * foreground (required on Android 14–16 when targeting SDK 34+).
  */
 fun balActivityOptions(): Bundle? =
@@ -73,7 +73,7 @@ fun PendingIntent.sendAllowed() {
 fun MainActivity.startShortcut(pkg: String, id: String, user: UserHandle, v: View?) {
     runCatching { launcherApps.startShortcut(pkg, id, bounds(v), launchOptions(v), user) }
         .onFailure {
-            android.util.Log.w("Vulcan", "can't start shortcut $pkg/$id", it)
+            android.util.Log.w("Odfiz", "can't start shortcut $pkg/$id", it)
             toast(R.string.shortcut_unavailable)
         }
 }

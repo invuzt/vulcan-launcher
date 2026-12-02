@@ -11,7 +11,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.invuzt.vulcan"
+        applicationId = "com.invuzt.odfiz"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -33,6 +33,7 @@ android {
     signingConfigs {
         if (keys != null) create("release") {
             storeFile = file(keys.getProperty("storeFile"))
+            storeType = keys.getProperty("storeType", "PKCS12")
             storePassword = keys.getProperty("storePassword")
             keyAlias = keys.getProperty("keyAlias")
             keyPassword = keys.getProperty("keyPassword")

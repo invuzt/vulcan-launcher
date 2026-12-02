@@ -78,7 +78,7 @@ class WidgetFlow(private val a: MainActivity) {
         val hv: AppWidgetHostView =
             runCatching { a.host.createView(a.applicationContext, item.widgetId, info) }
                 .onFailure {
-                    android.util.Log.w("Vulcan", "widget ${info.provider.flattenToShortString()}: no view", it)
+                    android.util.Log.w("Odfiz", "widget ${info.provider.flattenToShortString()}: no view", it)
                 }
                 .getOrNull() ?: return null
         // Android's own widget padding, scaled by Widget padding (0–200%, as Lawnchair; #121). Changing it rebuilds
@@ -468,7 +468,7 @@ class WidgetFlow(private val a: MainActivity) {
     }
 
     /**
-     * After an import: fills the widget spots one by one. Once the user allows Vulcan to add widgets ("Always allow"),
+     * After an import: fills the widget spots one by one. Once the user allows Odfiz to add widgets ("Always allow"),
      * each binds without asking; widgets with a setup screen show it. Stops at the first "no" or cancel.
      */
     fun restoreNextWidget() {

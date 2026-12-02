@@ -19,13 +19,37 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Build debug APK
+      - name: Write signing config
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/signing/odfiz-release.p12"
+          printf 'storeFile=%s\nstoreType=PKCS12\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/signing/odfiz-release.p12" \
+            "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > keystore.properties
+          chmod 600 "$RUNNER_TEMP/signing/odfiz-release.p12" keystore.properties
+
+      - name: Build signed release APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon clean assembleRelease
+
+      - name: Verify APK
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/release/app-release.apk
+          ls -lh "$apk"
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "${bt}aapt2" dump badging "$apk" | grep -E "^package:|^application-label:|^launchable-activity:" || true
+          "${bt}apksigner" verify --print-certs "$apk" | head -5
 
       - uses: actions/upload-artifact@v4
         with:
-          name: vulcan-odfiz-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: odfiz-release
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error

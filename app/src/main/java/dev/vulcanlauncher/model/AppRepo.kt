@@ -175,7 +175,7 @@ class AppRepo(
     fun uninstalled(item: Item): Boolean {
         if (apps.values.any { it.pkg == item.pkg && it.serial == item.user }) return false
         val user = um.getUserForSerialNumber(item.user) ?: return true
-        // A profile Vulcan can't ask about (Private Space while another launcher is the default home) answers "not
+        // A profile Odfiz can't ask about (Private Space while another launcher is the default home) answers "not
         // found" for everything.
         if (user !in launcherApps.profiles || spaces.stateNow(user) != SpaceState.ON) return false
         return try {
@@ -216,7 +216,7 @@ class AppRepo(
                     .getOrNull()
             }
             ?.let { d -> d.constantState?.let { shortcutFaces[key] = it } ?: return d }
-        // Not seen since Vulcan started (#103): its app's icon, as Launcher3 shows it, not Android's generic one.
+        // Not seen since Odfiz started (#103): its app's icon, as Launcher3 shows it, not Android's generic one.
         val d =
             shortcutFaces[key]?.newDrawable(resources)
                 ?: return userOf(item.user)
@@ -337,7 +337,7 @@ class AppRepo(
         .getOrDefault(emptyList())
 
     /**
-     * Every app's shortcuts in every profile, for drawer search; none unless Vulcan is the default home (an Android
+     * Every app's shortcuts in every profile, for drawer search; none unless Odfiz is the default home (an Android
      * rule).
      */
     fun allShortcuts(): List<ShortcutInfo> {

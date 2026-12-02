@@ -57,12 +57,12 @@ import dev.vulcanlauncher.ui.withAlpha
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-// First run: a short guided flow on the brand's charcoal. The sun rises, then one idea per step: hello, make Vulcan
+// First run: a short guided flow on the brand's charcoal. The sun rises, then one idea per step: hello, make Odfiz
 // the home app (only when it isn't), and bring a layout over or start fresh. Shown once, on a fresh install.
 
 /** In Store.data: true from a fresh install until the user picks how to begin. */
 const val WELCOME = "welcome"
-/** In Store.data: the step on screen, so a restart (becoming the home app relaunches Vulcan) resumes there. */
+/** In Store.data: the step on screen, so a restart (becoming the home app relaunches Odfiz) resumes there. */
 private const val WELCOME_STEP = "welcomeStep"
 
 private const val CHARCOAL = 0xFF2A2A28.toInt()
@@ -153,13 +153,13 @@ fun MainActivity.readForReview(uri: android.net.Uri): ImportedBackup? {
     return null
 }
 
-/** The apps the user has given their own name in Vulcan. */
+/** The apps the user has given their own name in Odfiz. */
 private fun MainActivity.namedApps() =
     store.obj("custom").let { c ->
         c.keys().asSequence().filter { c.optJSONObject(it)?.optString("label").orEmpty().isNotEmpty() }.toSet()
     }
 
-/** Back from Android's home prompt: move on once Vulcan is the home app. */
+/** Back from Android's home prompt: move on once Odfiz is the home app. */
 fun MainActivity.refreshWelcome() = welcome?.resumed()
 
 fun MainActivity.welcomeBack() = welcome?.back()
@@ -196,7 +196,7 @@ class WelcomeView(private val a: MainActivity, import: ImportedBackup? = null) :
             }
     /** The launcher backup picked on "setup", shown on "review" before it replaces anything. */
     private var picked: ImportedBackup? = import
-    // Becoming the home app relaunches Vulcan, and that step is gone from the list then; a review lost its file. Both
+    // Becoming the home app relaunches Odfiz, and that step is gone from the list then; a review lost its file. Both
     // carry on from "setup".
     private var at =
         if (importOnly) 0
@@ -723,7 +723,7 @@ class WelcomeView(private val a: MainActivity, import: ImportedBackup? = null) :
     fun resumed() {
         if (steps[at] == "home" && a.isDefaultHome()) postDelayed({ go(at + 1) }, 250)
         // Every widget is back (or the user stopped): lift away onto the finished home.
-        // The stored flag, not memory: Android may have restarted Vulcan while a widget's setup screen was open.
+        // The stored flag, not memory: Android may have restarted Odfiz while a widget's setup screen was open.
         if (steps[at] == "widgets" && !a.store.data.getBoolean(RESTORING_WIDGETS, false) && tag != null)
             postDelayed({ finish() }, 300)
     }

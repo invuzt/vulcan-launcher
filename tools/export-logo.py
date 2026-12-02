@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export Vulcan's sunset from the Android vectors. Requires Pillow.
+"""Export Odfiz's sunset from the Android vectors. Requires Pillow.
 
 Run from any directory: python3 tools/export-logo.py
 The two Android drawable XML files are the source for every exported logo.
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DRAWABLE = ROOT / "app/src/main/res/drawable"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 ORIGIN = (
-    "Origin: Vulcan's authored sunset vectors in "
+    "Origin: Odfiz's authored sunset vectors in "
     "app/src/main/res/drawable/ic_launcher_foreground.xml and "
     "ic_launcher_background.xml, exported by tools/export-logo.py using Pillow. "
     "The central 72/108 adaptive-layer crop matches Android. No generated or sourced artwork."

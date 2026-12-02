@@ -63,7 +63,7 @@ enum class BadgeMode(val key: String) {
     }
 }
 
-/** looks.nightMode: when Vulcan's night colours apply. */
+/** looks.nightMode: when Odfiz's night colours apply. */
 enum class NightMode(val key: String) {
     OFF("off"),
     ON("on"),

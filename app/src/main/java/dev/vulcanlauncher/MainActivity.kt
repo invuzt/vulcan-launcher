@@ -393,12 +393,12 @@ class MainActivity : VulcanActivity() {
             widgetFlow.pendingWidget = null
             widgetFlow.pendingSlot = null
         }
-        // A widget whose ID is gone (its app uninstalled while Vulcan wasn't running) has no view, but would hold its
+        // A widget whose ID is gone (its app uninstalled while Odfiz wasn't running) has no view, but would hold its
         // cells.
         // Read once: if it throws, a second unguarded read would too, and a launcher crashing in onCreate loops.
         if (store.layoutReadable)
             runCatching { host.appWidgetIds.toSet() }
-                .onFailure { android.util.Log.w("Vulcan", "can't list widget IDs", it) }
+                .onFailure { android.util.Log.w("Odfiz", "can't list widget IDs", it) }
                 .getOrNull()
                 ?.let { ids ->
                     editLayout(automatic = true) { l -> l.copy(items = keepWidgets(l.items) { it in ids }) }
@@ -906,7 +906,7 @@ class MainActivity : VulcanActivity() {
         appsCallback.cancel()
         unregisterReceiver(dateReceiver)
         unregisterReceiver(profileReceiver)
-        // A copy left over from before Vulcan became the home app must not take the live one's badge updates away.
+        // A copy left over from before Odfiz became the home app must not take the live one's badge updates away.
         if (running?.get() === this) {
             BadgeService.onChange = {}
             running = null
@@ -930,7 +930,7 @@ class MainActivity : VulcanActivity() {
         // Once more a moment later, or widgets would stay frozen until the next start.
         runCatching { host.startListening() }
             .onFailure {
-                android.util.Log.w("Vulcan", "widget host: can't start listening, retrying", it)
+                android.util.Log.w("Odfiz", "widget host: can't start listening, retrying", it)
                 mainHandler.postDelayed(listenAgain, 1000)
             }
     }
@@ -938,7 +938,7 @@ class MainActivity : VulcanActivity() {
     private val listenAgain = Runnable {
         if (!isDestroyed && running?.get() === this)
             runCatching { host.startListening() }
-                .onFailure { android.util.Log.w("Vulcan", "widget host: can't start listening", it) }
+                .onFailure { android.util.Log.w("Odfiz", "widget host: can't start listening", it) }
     }
 
     override fun onStop() {
@@ -958,7 +958,7 @@ class MainActivity : VulcanActivity() {
             val auto = s.autoBackups[0]
             if (!auto.exists() || System.currentTimeMillis() - auto.lastModified() > 24 * 3600_000L)
                 runCatching { s.rotateAutoBackup() }
-                    .onFailure { android.util.Log.w("Vulcan", "automatic backup failed", it) }
+                    .onFailure { android.util.Log.w("Odfiz", "automatic backup failed", it) }
         }
     }
 
@@ -980,7 +980,7 @@ class MainActivity : VulcanActivity() {
     override fun onResume() {
         super.onResume()
         resumed = true
-        // A copy opened from another launcher before Vulcan became the default one.
+        // A copy opened from another launcher before Odfiz became the default one.
         if (handOffToHome()) return
         (root as? HomeRoot)?.checkDefaultHome()
         updateLocation()
@@ -990,7 +990,7 @@ class MainActivity : VulcanActivity() {
         glance.update()
         // PinActivity may have added an item while we were in the background.
         reloadItems()
-        // Shortcuts restored before Vulcan was the default home app: pinned now that it is, and drawn with their icons.
+        // Shortcuts restored before Odfiz was the default home app: pinned now that it is, and drawn with their icons.
         if (store.data.getBoolean(REPIN_SHORTCUTS, false)) {
             repinShortcuts()
             if (!store.data.getBoolean(REPIN_SHORTCUTS, false)) render()
@@ -1005,7 +1005,7 @@ class MainActivity : VulcanActivity() {
     }
 
     /**
-     * Started outside the home task (another launcher's icon, Settings → Open, `am start -n`) while Vulcan is the
+     * Started outside the home task (another launcher's icon, Settings → Open, `am start -n`) while Odfiz is the
      * default home: hands over to the home copy and finishes, so only one activity ever edits the layout. Two copies
      * each saved their own [items], and the one in the background overwrote the other's changes.
      */
@@ -1060,7 +1060,7 @@ class MainActivity : VulcanActivity() {
             addedClock = false
         } else return
         runCatching { Settings.Secure.putString(contentResolver, "icon_blacklist", list.joinToString(",")) }
-            .onFailure { android.util.Log.w("Vulcan", "hide clock: can't write icon_blacklist", it) }
+            .onFailure { android.util.Log.w("Odfiz", "hide clock: can't write icon_blacklist", it) }
     }
 
     /** For sunset-to-sunrise night mode: the last location Android already knows. No new fix is requested. */
@@ -1322,7 +1322,7 @@ class MainActivity : VulcanActivity() {
         // shortcuts.
         val u = um.getUserForSerialNumber(user) ?: return
         runCatching { launcherApps.pinShortcuts(pkg, ids.distinct(), u) }
-            .onFailure { android.util.Log.w("Vulcan", "can't pin shortcuts of $pkg", it) }
+            .onFailure { android.util.Log.w("Odfiz", "can't pin shortcuts of $pkg", it) }
     }
 
     // ---- Home screen ----
@@ -1575,7 +1575,7 @@ class MainActivity : VulcanActivity() {
 
     /**
      * Pins every shortcut the stored layout and actions use: a restored backup's, which this install never pinned
-     * (#103). Android pins only for the default home app, so a restore made before Vulcan is one waits here for
+     * (#103). Android pins only for the default home app, so a restore made before Odfiz is one waits here for
      * onResume.
      */
     fun repinShortcuts() {
@@ -1587,7 +1587,7 @@ class MainActivity : VulcanActivity() {
         pinsByApp(store.load(looks.sub).items, settingActions()).forEach { (key, ids) ->
             um.getUserForSerialNumber(key.second)?.let { u ->
                 runCatching { launcherApps.pinShortcuts(key.first, ids, u) }
-                    .onFailure { android.util.Log.w("Vulcan", "can't pin shortcuts of ${key.first}", it) }
+                    .onFailure { android.util.Log.w("Odfiz", "can't pin shortcuts of ${key.first}", it) }
             }
         }
     }

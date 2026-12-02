@@ -359,7 +359,7 @@ fun missingApps(items: List<Item>, gone: (Item) -> Boolean) = items.sumOf { f ->
 
 /**
  * [items] without the apps, shortcuts and activities [gone] picks. Widgets, widget spots and folders are never passed
- * to it: a widget's package may have no app Vulcan can see, so it would look uninstalled.
+ * to it: a widget's package may have no app Odfiz can see, so it would look uninstalled.
  */
 fun removeApps(items: List<Item>, gone: (Item) -> Boolean): List<Item> {
     fun g(i: Item) = goneApp(i, gone)
@@ -408,7 +408,7 @@ class Store(private val context: Context) {
         context.getSharedPreferences("data", Context.MODE_PRIVATE)!!.apply {
             val fix = dataTypeFixes(all)
             if (fix.isNotEmpty()) {
-                android.util.Log.w("Vulcan", "data: retyped ${fix.keys}")
+                android.util.Log.w("Odfiz", "data: retyped ${fix.keys}")
                 edit().apply { fix.forEach { (k, v) -> putData(k, v) } }.commit()
             }
         }
@@ -456,7 +456,7 @@ class Store(private val context: Context) {
         val all = prefs.all
         val l =
             loadLayout(all, autoBackups.asSequence().map { f -> runCatching { f.readText() }.getOrDefault("") }, sub)
-        if (l.repaired.isNotEmpty()) android.util.Log.w("Vulcan", "layout: repaired ${l.repaired}")
+        if (l.repaired.isNotEmpty()) android.util.Log.w("Odfiz", "layout: repaired ${l.repaired}")
         l.setAside?.let { setAside(it, all["items"]?.toString() ?: "", l.why) }
         return l.layout
     }
@@ -499,9 +499,9 @@ class Store(private val context: Context) {
         get() = prefs.all.let { decodeLayout(it["items"] ?: "[]", it["version"], it["sub"]).value != null }
 
     private fun setAside(name: String, raw: String, why: List<String>) {
-        android.util.Log.w("Vulcan", "layout: set aside in $name, can't read $why")
+        android.util.Log.w("Odfiz", "layout: set aside in $name, can't read $why")
         runCatching { File(context.filesDir, name).writeAtomically(raw) }
-            .onFailure { android.util.Log.e("Vulcan", "layout: can't keep $name", it) }
+            .onFailure { android.util.Log.e("Odfiz", "layout: can't keep $name", it) }
     }
 
     /**
@@ -647,7 +647,7 @@ class Store(private val context: Context) {
         // What's about to be replaced stays restorable from Settings. It throws, and nothing is replaced, if it can't
         // be saved.
         if (replacedLayout) rotateAutoBackup()
-        // Preserve device-local clockHiddenByUs across full restore so Vulcan still knows to unhide the clock.
+        // Preserve device-local clockHiddenByUs across full restore so Odfiz still knows to unhide the clock.
         val clockHidden = context.getSharedPreferences("looks", Context.MODE_PRIVATE).getString("clockHiddenByUs", null)
         for ((name, values) in files) context
             .getSharedPreferences(name, Context.MODE_PRIVATE)
@@ -718,9 +718,9 @@ fun Choice.accepts(v: String) =
 
 val BACKUP_HOW_TO =
     listOf(
-        "A Vulcan setup. Edit it by hand or with an AI assistant, then load it on the phone: long-press the home screen, Settings, Backup & restore, Restore from a file.",
+        "An Odfiz setup. Edit it by hand or with an AI assistant, then load it on the phone: long-press the home screen, Settings, Backup & restore, Restore from a file.",
         "settings: one value per key. reference.settings lists every key, what it does, its default and the values it takes. A colour setting also takes any #RRGGBB or #AARRGGBB. A value that isn't allowed is skipped and the setting keeps its default.",
-        "home.pages: how many home pages there are (1 to 9); home.defaultPage: the one the Home button goes to, 0 for the first. settings repeats both for older versions of Vulcan; home's win.",
+        "home.pages: how many home pages there are (1 to 9); home.defaultPage: the one the Home button goes to, 0 for the first. settings repeats both for older versions of Odfiz; home's win.",
         "home.items: everything on the home pages and the dock. page 0 is the first home page; the dock is page -1 (a second dock page is -2). x and y count cells from the top left; w and h are the size in cells (default 1). The grid is settings.cols by settings.rows; the dock is one row of settings.dockCols. When home.sub is 2, home positions and sizes count half cells. Don't overlap items; one that falls off the grid moves to the first free cell.",
         "An app: {\"page\":0,\"x\":1,\"y\":3,\"pkg\":\"<package>\"} with pkg from reference.installedApps. cls picks one of its activities: leave it out for the main one, but give it when installedApps lists the package more than once (Google has search and voice search). Optional: label (replaces the name), swipe (an action code run when the icon is swiped up), user (a work profile number from installedApps).",
         "A folder: {\"page\":0,\"x\":0,\"y\":0,\"folder\":true,\"label\":\"Social\",\"children\":[apps, each with page, x and y set to 0]}. An action icon: {\"page\":0,\"x\":2,\"y\":0,\"action\":\"<action code>\",\"label\":\"Lock\"}.",
@@ -782,7 +782,7 @@ fun android.content.SharedPreferences.Editor.putData(key: String, v: Any?) {
 
 /**
  * looks keys that belong to this phone: its last known location (sunset night mode, looked up again after a restore)
- * and whether Vulcan hid its status-bar clock (restored elsewhere, it would take out a clock the user hid). Never in a
+ * and whether Odfiz hid its status-bar clock (restored elsewhere, it would take out a clock the user hid). Never in a
  * backup.
  */
 val DEVICE_KEYS = setOf("lat", "lon", "clockHiddenByUs")
@@ -935,7 +935,7 @@ typealias BackupFiles = Pair<Map<String, Map<String, String>>, List<String>>
 /**
  * Backup [text] as the preference files it restores to and the "key=value" settings it leaves out, whichever format it
  * is in (see [readableBackupFiles], [legacyBackupFiles]), the one decoder for backup files. Never throws: the value is
- * null for a file this build can't restore, with why in dropped (empty: not a Vulcan backup at all).
+ * null for a file this build can't restore, with why in dropped (empty: not an Odfiz backup at all).
  */
 fun decodeBackup(text: String, cls: (pkg: String, user: Long) -> String? = { _, _ -> null }): Decoded<BackupFiles> =
     runCatching {

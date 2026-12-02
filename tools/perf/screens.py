@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Frame stats for every Vulcan screen and gesture: home, drawer (scroll, tabs, search), folder, menus, Now page,
+# Frame stats for every Odfiz screen and gesture: home, drawer (scroll, tabs, search), folder, menus, Now page,
 # app launch and return, Settings open time and every Settings page (opened, scrolled, closed).
 # Usage: ANDROID_SERIAL=<serial> tools/perf/screens.py <label>     -> .local/perf/<label>-screens.txt
 # Changes nothing: taps only page titles in Settings (checked against the page's title) and leaves with Back.

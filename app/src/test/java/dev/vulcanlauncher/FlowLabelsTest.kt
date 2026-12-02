@@ -6,11 +6,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The Maestro flows (flows/) find Vulcan's views by their text. A label that changes in strings.xml without its flow
+ * The Maestro flows (flows/) find Odfiz's views by their text. A label that changes in strings.xml without its flow
  * only failed on an emulator, weeks later ("Launcher settings", "Hidden apps"); here it fails the unit tests.
  */
 class FlowLabelsTest {
-    /** Other apps' names and other text that isn't Vulcan's to name: the emulators' apps, and Android's own. */
+    /** Other apps' names and other text that isn't Odfiz's to name: the emulators' apps, and Android's own. */
     private val outside =
         setOf(
             "Back", // the system navigation bar

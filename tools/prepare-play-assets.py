@@ -18,7 +18,7 @@ def main():
     blocks = policy.strip().split("\n\n")
     html = ["<!doctype html><html lang='en'><meta charset='utf-8'>",
             "<meta name='viewport' content='width=device-width, initial-scale=1'>",
-            "<title>Vulcan Privacy Policy</title>",
+            "<title>Odfiz Privacy Policy</title>",
             "<style>body{margin:48px auto;padding:0 24px;max-width:760px;background:#e9e7e2;"
             "color:#2a2a28;font:17px/1.65 system-ui,sans-serif}h1{font-size:36px}h2{font-size:23px;"
             "margin-top:36px}a{color:inherit}p{white-space:pre-line}</style><main>"]
@@ -30,7 +30,7 @@ def main():
             html.append(f"<h2>{escape(heading)}</h2><p>{escape(body)}</p>")
         else:
             html.append(f"<p>{escape(block)}</p>")
-    html.append("<p><a href='./'>Vulcan home</a></p></main></html>")
+    html.append("<p><a href='./'>Odfiz home</a></p></main></html>")
     (ROOT / "docs/privacy.html").write_text("\n".join(html) + "\n")
 
     # Store icons must be opaque; keep the approved artwork's colour and geometry.
@@ -54,7 +54,7 @@ def main():
             d.ellipse(pixels, fill=fill)
         else:
             d.rounded_rectangle(pixels, radius * scale, fill=fill, outline=outline)
-    text(64, 74, "Vulcan", 64, strong=True)
+    text(64, 74, "Odfiz", 64, strong=True)
     text(67, 166, "Your home screen.", 31)
     text(67, 209, "Your way.", 31)
     d.line((68 * scale, 298 * scale, 115 * scale, 298 * scale), fill="#E8721C", width=5 * scale)

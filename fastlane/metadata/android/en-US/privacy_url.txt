@@ -1,1 +1,1 @@
-https://vulcanlauncher.dev/privacy
+https://github.com/invuzt/vulcan-launcher/blob/main/docs/privacy.html

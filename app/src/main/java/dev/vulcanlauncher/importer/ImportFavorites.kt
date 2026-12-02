@@ -84,7 +84,7 @@ fun novaDrawer(
         members.groupBy({ it.first }, { it.second }).mapValues { (_, c) ->
             c.mapNotNull { componentKey(it) }.distinct()
         }
-    // The Apps and Work tabs are Vulcan's own; groupId -100 is Nova's list of apps it has sorted into smart folders.
+    // The Apps and Work tabs are Odfiz's own; groupId -100 is Nova's list of apps it has sorted into smart folders.
     val made =
         groups.sortedWith(compareBy({ it.order }, { it.id })).mapNotNull { g ->
             val type =
@@ -136,7 +136,7 @@ fun readNovaDrawer(context: Context, db: ByteArray): ImportedDrawer =
         )
     }
 
-/** Nova's gesture settings by name, with the Vulcan setting each is. */
+/** Nova's gesture settings by name, with the Odfiz setting each is. */
 val NOVA_GESTURES =
     mapOf(
         "gesture_swipe_up" to "g_swipeUp",
@@ -158,7 +158,7 @@ val NOVA_GESTURES =
         "home_button_intent" to "homeButton",
     )
 
-/** Nova's own actions (LAUNCHER_ACTION) that Vulcan has. */
+/** Nova's own actions (LAUNCHER_ACTION) that Odfiz has. */
 private val NOVA_ACTIONS =
     mapOf(
         "NONE" to "none",
@@ -180,7 +180,7 @@ private val NOVA_ACTIONS =
     )
 
 /**
- * The Vulcan action for a Nova gesture value ("Label$#Intent;…;end"): its LAUNCHER_ACTION, Nova's settings, or an app.
+ * The Odfiz action for a Nova gesture value ("Label$#Intent;…;end"): its LAUNCHER_ACTION, Nova's settings, or an app.
  */
 fun novaAction(value: String): String? {
     val intent =
@@ -195,11 +195,11 @@ fun novaAction(value: String): String? {
     return appAction(componentKey(component))
 }
 
-/** Nova's icon shapes by name, where Vulcan's name differs; the rest are Vulcan's lowercased. */
+/** Nova's icon shapes by name, where Odfiz's name differs; the rest are Odfiz's lowercased. */
 private val NOVA_SHAPES = mapOf("DEFAULT" to "system", "NONE" to "system", "ROUNDED_SQUARE" to "rounded")
 
 /**
- * Vulcan look settings from Nova's preferences [values]: icon shape, drawer search, style, opacity and keyboard, the
+ * Odfiz look settings from Nova's preferences [values]: icon shape, drawer search, style, opacity and keyboard, the
  * search bar.
  */
 fun novaLooks(values: Map<String, String>): Map<String, String> =

@@ -226,7 +226,7 @@ class SettingsActivity : VulcanActivity() {
 
     /**
      * A permission a setting needs was refused. Once Android stops asking (after the second refusal), the request
-     * returns at once with nothing shown, so the switch looked dead: offer Vulcan's App info, where it can be allowed.
+     * returns at once with nothing shown, so the switch looked dead: offer Odfiz's App info, where it can be allowed.
      */
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -1571,7 +1571,7 @@ fun VulcanActivity.restoreBackup(uri: android.net.Uri, restart: () -> Unit) {
 class ReviewRow(val label: String, val value: String, val signal: Boolean = false)
 
 /**
- * The review's text: an optional warning, what comes over, what stays behind (often nothing), and what Vulcan keeps.
+ * The review's text: an optional warning, what comes over, what stays behind (often nothing), and what Odfiz keeps.
  */
 class ImportNote(val warning: String?, val comes: List<ReviewRow>, val stays: List<ReviewRow>, val kept: String)
 
@@ -1730,12 +1730,12 @@ fun VulcanActivity.applyImport(backup: ImportedBackup) {
                 }
             },
         )
-    // The same pins as these, from what was just stored; it waits for onResume when Vulcan isn't the default home app
+    // The same pins as these, from what was just stored; it waits for onResume when Odfiz isn't the default home app
     // yet.
     home.repinShortcuts()
 }
 
-/** What Vulcan may reach outside itself, each with its state; a row opens the Android page that changes it. */
+/** What Odfiz may reach outside itself, each with its state; a row opens the Android page that changes it. */
 private fun SettingsActivity.permissionsPage(list: LinearLayout) {
     val badgeCn = ComponentName(this, BadgeService::class.java)
     val badgeGranted =

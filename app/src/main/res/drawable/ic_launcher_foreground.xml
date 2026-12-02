@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Horizon": one sun, one horizon. Both opaque paths fit the 66dp safe circle,
-     including the stroke caps, and also form the Android themed icon silhouette.
-     Optical alignment: 92% about (54,54), lifted 2dp to balance circular masks. -->
+<!-- "Orbit": one ring for the O in Odfiz, inside the 66dp safe circle.
+     The gradient also forms the Android themed icon silhouette. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#E8721C" android:pathData="M30.08,58.44 A23.92,23.92 0 0 1 77.92,58.44 Z" />
-    <path android:strokeColor="#E9E7E2" android:strokeWidth="5.06" android:strokeLineCap="round"
-        android:pathData="M31.92,66.72 H76.08" />
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M54,24 A30,30 0 1,0 54,84 A30,30 0 1,0 54,24 Z M54,36 A18,18 0 1,0 54,72 A18,18 0 1,0 54,36 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="24"
+                android:startY="24"
+                android:endX="84"
+                android:endY="84">
+                <item android:offset="0" android:color="#FF9A3D" />
+                <item android:offset="1" android:color="#FF2D6F" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

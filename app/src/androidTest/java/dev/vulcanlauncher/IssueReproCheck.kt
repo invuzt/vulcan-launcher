@@ -869,7 +869,7 @@ class IssueReproCheck(private val t: Instrumentation, filter: String = "") {
                     check(
                         "#31",
                         pack.map.containsKey(component),
-                        "${lawn.first}; Vulcan component mapping=${pack.map[component]}; total mappings=${pack.map.size}",
+                        "${lawn.first}; Odfiz component mapping=${pack.map[component]}; total mappings=${pack.map.size}",
                     )
                     ui {
                         a.looks["iconPack"] = lawn.first

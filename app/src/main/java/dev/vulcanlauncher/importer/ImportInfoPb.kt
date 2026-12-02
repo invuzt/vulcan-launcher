@@ -92,7 +92,7 @@ fun dataStoreStrings(b: ByteArray): Map<String, List<String>> =
         }
         .toMap()
 
-/** Lawnchair's gesture settings by name, with the Vulcan setting each is (its Back button has no Vulcan setting). */
+/** Lawnchair's gesture settings by name, with the Odfiz setting each is (its Back button has no Odfiz setting). */
 val LAWNCHAIR_GESTURES =
     mapOf(
         "swipe_up_gesture_handler" to "g_swipeUp",
@@ -121,7 +121,7 @@ private fun lawnchairKey(s: String) =
         it.takeIf { it == 0L }
     } // ponytail: #N is a user id, not a serial; work apps are dropped until a backup with one shows how to map it
 
-/** The Vulcan action for a Lawnchair gesture value, JSON such as {"type":"openApp","target":{"key":"pkg/cls#0"}}. */
+/** The Odfiz action for a Lawnchair gesture value, JSON such as {"type":"openApp","target":{"key":"pkg/cls#0"}}. */
 fun lawnchairAction(value: String): String? {
     val o = runCatching { org.json.JSONObject(value) }.getOrNull() ?: return null
     val type = o.optString("type")
@@ -129,7 +129,7 @@ fun lawnchairAction(value: String): String? {
     else LAWNCHAIR_ACTIONS[type]
 }
 
-/** Lawnchair's icon shapes where Vulcan's name differs; the rest are Vulcan's as they are. */
+/** Lawnchair's icon shapes where Odfiz's name differs; the rest are Odfiz's as they are. */
 private val LAWNCHAIR_SHAPES = mapOf("roundedSquare" to "rounded")
 
 /**
@@ -155,7 +155,7 @@ fun lawnchairOwn(b: ByteArray?): Triple<Map<String, String>, Int, ImportedDrawer
 private fun gridSize(s: String?) = s?.split(',')?.mapNotNull { it.trim().toIntOrNull() }?.takeIf { it.size == 2 }
 
 /**
- * Vulcan settings from an info.pb backup: the grid as the backup states it (info.pb), else as its preferences remember
+ * Odfiz settings from an info.pb backup: the grid as the backup states it (info.pb), else as its preferences remember
  * it, and the drawer's columns from the DataStore file when set.
  */
 fun infoPbSettings(info: ByteArray, prefsXml: String, dataStore: ByteArray?): Map<String, String> {

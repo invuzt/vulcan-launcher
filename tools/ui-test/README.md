@@ -1,4 +1,4 @@
-# Vulcan device UI sweep
+# Odfiz device UI sweep
 
 Drives a real Android device over adb to exercise **every setting and every value** of the launcher's
 `LOOKS` list, one factor at a time, and takes a screenshot per state. Records crashes and logcat

@@ -37,7 +37,7 @@ private fun <T> commonest(values: List<T>) = values.groupingBy { it }.eachCount(
 
 private fun List<Double>.sizes() = filter { it.isFinite() && it > 0 }
 
-/** What [jsonTablesToRows] read: [gesturesLeft] counts the gestures Vulcan has no action for. */
+/** What [jsonTablesToRows] read: [gesturesLeft] counts the gestures Odfiz has no action for. */
 data class JsonTables(
     val rows: List<ImportRow>,
     val ranks: Map<Long, Int>,
@@ -46,7 +46,7 @@ data class JsonTables(
 )
 
 /**
- * Rows, page order and Vulcan settings (gestures too) from the JSON tables [tables] (by name, without ".txt").
+ * Rows, page order and Odfiz settings (gestures too) from the JSON tables [tables] (by name, without ".txt").
  * [serialOf] maps a user id to this phone's user serial. Throws when there's no screen to read.
  */
 fun jsonTablesToRows(tables: Map<String, String>, serialOf: (Int) -> Long): JsonTables {
@@ -149,9 +149,9 @@ fun jsonTablesToRows(tables: Map<String, String>, serialOf: (Int) -> Long): Json
     }
     for (w in table("HomeScreenWidget")) {
         val page = w.optLong("homeScreenOwnerId").takeIf { it in ranks } ?: continue
-        // In a folder, a widget is in a stack, which Vulcan doesn't have.
+        // In a folder, a widget is in a stack, which Odfiz doesn't have.
         val stacked = !w.isNull("homeScreenFolderOwnerId") && w.optLong("homeScreenFolderOwnerId") in real
-        // Octopi lets a widget run past the screen's edge; Vulcan's grid would drop it, so it is pulled back inside.
+        // Octopi lets a widget run past the screen's edge; Odfiz's grid would drop it, so it is pulled back inside.
         val spanX = span(w.optDouble("width"), cellW).coerceIn(0.5, cols.toDouble())
         val spanY = span(w.optDouble("height"), cellH).coerceIn(0.5, rowCount.toDouble())
         rows +=
@@ -204,7 +204,7 @@ fun jsonTablesToRows(tables: Map<String, String>, serialOf: (Int) -> Long): Json
 }
 
 /**
- * Octopi's gesture fields on a Screen (actionType…), with the Vulcan setting each is. Its empty ones are its defaults.
+ * Octopi's gesture fields on a Screen (actionType…), with the Odfiz setting each is. Its empty ones are its defaults.
  */
 private val OCTOPI_GESTURES =
     mapOf(

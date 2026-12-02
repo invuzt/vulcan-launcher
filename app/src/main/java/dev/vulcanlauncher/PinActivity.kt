@@ -40,7 +40,7 @@ class PinActivity : Activity() {
                     req.getAppWidgetProviderInfo(this)?.loadLabel(packageManager)
                 else -> null
             }.orEmpty()
-        // Vulcan's dialog style: this activity's translucent theme would otherwise give the pre-Material one.
+        // Odfiz's dialog style: this activity's translucent theme would otherwise give the pre-Material one.
         val night =
             resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
                 android.content.res.Configuration.UI_MODE_NIGHT_YES

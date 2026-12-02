@@ -931,7 +931,7 @@ class HomeMenus(private val a: MainActivity) {
             sbm.javaClass.getMethod(method).invoke(sbm)
         }
             .onFailure {
-                android.util.Log.w("Vulcan", "StatusBarManager.$method blocked, using the accessibility service", it)
+                android.util.Log.w("Odfiz", "StatusBarManager.$method blocked, using the accessibility service", it)
             }
             .isSuccess
         if (!ok) global(fallback)

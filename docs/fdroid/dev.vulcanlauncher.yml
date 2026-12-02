@@ -3,16 +3,16 @@ Categories:
 License: MIT
 AuthorName: Krishnanunni R
 WebSite: https://krishnanunnir.github.io/vulcan-launcher/
-SourceCode: https://github.com/krishnanunnir/vulcan-launcher
-IssueTracker: https://github.com/krishnanunnir/vulcan-launcher/issues
-Changelog: https://github.com/krishnanunnir/vulcan-launcher/releases
+SourceCode: https://github.com/invuzt/vulcan-launcher
+IssueTracker: https://github.com/invuzt/vulcan-launcher/issues
+Changelog: https://github.com/invuzt/vulcan-launcher/releases
 
-AutoName: Vulcan
+AutoName: Odfiz
 
 RepoType: git
-Repo: https://github.com/krishnanunnir/vulcan-launcher.git
+Repo: https://github.com/invuzt/vulcan-launcher.git
 Binaries: 
-  https://github.com/krishnanunnir/vulcan-launcher/releases/download/v%v/vulcan-launcher.apk
+  https://github.com/invuzt/vulcan-launcher/releases/download/v%v/vulcan-launcher.apk
 
 Builds:
   - versionName: '0.26'

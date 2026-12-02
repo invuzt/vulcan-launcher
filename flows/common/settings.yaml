@@ -1,11 +1,11 @@
 # Opens settings from the home icon (waits for its first section), retrying: a tap right after a (re)start can be ignored.
-appId: dev.vulcanlauncher
+appId: com.invuzt.odfiz
 ---
 - repeat:
     times: 3
     while:
       notVisible: "Home screen"
     commands:
-      - tapOn: "Vulcan"   # the settings icon a fresh layout puts top right
+      - tapOn: "Odfiz"   # the settings icon a fresh layout puts top right
       - waitForAnimationToEnd
 - assertVisible: "Home screen"

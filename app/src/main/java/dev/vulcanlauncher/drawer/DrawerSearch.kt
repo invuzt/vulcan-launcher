@@ -334,7 +334,7 @@ internal class DrawerSearch(private val a: MainActivity) {
     }
 
     /**
-     * Up to three of Vulcan's own settings ("Icon pack", "Dock") whose names match: a tap opens settings at that one.
+     * Up to three of Odfiz's own settings ("Icon pack", "Dock") whose names match: a tap opens settings at that one.
      */
     fun vulcanHits(q: String): List<Drawer.Entry> {
         if (q.length < 3) return emptyList()

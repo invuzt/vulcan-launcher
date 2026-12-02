@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Replays of the touch bugs Vulcan has had, through home's real claim rules ([HomeTouch]) with a stand-in for its
+ * Replays of the touch bugs Odfiz has had, through home's real claim rules ([HomeTouch]) with a stand-in for its
  * views. Each asserts which single action the touch made. A child view's claim (the pager past its slop, a widget's
  * list scrolling, the letter index) is replayed as the [TouchArbiter.childClaimed] call that view makes.
  */
