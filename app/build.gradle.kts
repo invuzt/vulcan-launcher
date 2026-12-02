@@ -11,11 +11,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "dev.vulcanlauncher"
+        applicationId = "com.invuzt.vulcan"
         minSdk = 26
         targetSdk = 36
-        versionCode = 32
-        versionName = "0.34"
+        versionCode = 1
+        versionName = "0.34-odfiz"
         // On-device gesture check (app/src/androidTest); a plain Instrumentation, no test libraries.
         testInstrumentationRunner = "dev.vulcanlauncher.DeviceCheck"
     }
